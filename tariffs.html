@@ -324,7 +324,7 @@
         </section>
 
 
-        <!-- БЛОК 0: УБМ (3 карточки) -->
+        <!-- БЛОК 0: UNLIM (3 карточки) -->
 <section class="tariff-block">
     <h2>Выгодные тарифы с новым номером<br><span style="font-weight: normal;"> Краснодарские. Sim. Саморегистрация</span></h2>
     <!-- <p class="tariff-subtitle">Подключиться к любому тарифу, действующему в Крыму, можно по адресу:
@@ -347,8 +347,6 @@
         
         <!-- БЛОК 1: Тарифы МТС (2 карточки) -->
         <section class="tariff-block">
-
-            
             <h2>Тарифы для номера любого региона, кроме крымских<br>
 <span style="font-weight: normal;">на новый или действующий номер</span>
 </h2>
@@ -411,6 +409,21 @@
                 </a>
                 <a href="#" onclick="openModal('Интернет 300'); return false;">
                     <img src="img/300.jpg" alt="Интернет 300">
+                </a>
+            </div>
+        </section>
+
+           <!-- БЛОК 4: Детский и для пенсионеров -->
+        <section class="tariff-block">
+            <h2>Тарифы с минимальным набором услуг</h2>
+           <!-- <p class="tariff-subtitle">Подключиться к любому тарифу, действующему в Крыму, можно по адресу:
+                г.Симферополь, пр.Кирова,16. Магазин Terminal.</p> -->
+            <div class="image-row">
+                <a href="#" onclick="openModal('Детский'); return false;">
+                    <img src="img/detskiy.jpg" alt="Детский">
+                </a>
+                <a href="#" onclick="openModal('Для пенсионеров'); return false;">
+                    <img src="img/dlya pensionerov.jpg" alt="Для пенсионеров">
                 </a>
             </div>
         </section>
@@ -967,7 +980,34 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p><strong>Подключение:</strong> Только новый номер. Только SIM</p>
                 <p><strong>Формат:</strong> Только SIM</p>
             `
+                },
+                     'Детский': {
+                    image: 'img/detskiy.jpg',
+                    specs: `
+                <p><strong>Абонплата:</strong> 250 руб./мес</p>
+                <p><strong>Интернет:</strong> 2 ГБ</p>
+                <p><strong>Минуты:</strong> 100 </p>
+                <p><strong>СМС:</strong> 100</p>
+                <p><strong>Работает:</strong> Без роуминга в Крыму и по РФ</p>
+                <p><strong>Подключение:</strong> Только новый номер. </p>
+                <p><strong>Формат:</strong> SIM/eSim</p>
+            `
                 }
+
+                ,
+                     'Для пенсионеров': {
+                    image: 'img/dlya pensionerov.jpg',
+                    specs: `
+                <p><strong>Абонплата:</strong> 250 руб./мес</p>
+                <p><strong>Интернет:</strong> 2 ГБ</p>
+                <p><strong>Минуты:</strong> 100 </p>
+                <p><strong>СМС:</strong> 100</p>
+                <p><strong>Работает:</strong> Без роуминга в Крыму и по РФ</p>
+                <p><strong>Подключение:</strong> Только новый номер. </p>
+                <p><strong>Формат:</strong> SIM/eSim</p>
+            `
+                }
+                
             };
 
             // Открытие модального окна
