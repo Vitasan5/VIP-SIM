@@ -1,3159 +1,1070 @@
 <!doctype html>
-
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Кабинет клиентского бота</title>
 
-    <meta name="robots" content="noindex, nofollow, noarchive" />
-
-    <meta name="theme-color" content="#e10600" />
-
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='red'/%3E%3Cpath d='M16 20h32v24H29l-9 8v-8h-4z' fill='white'/%3E%3Ccircle cx='27' cy='32' r='3' fill='red'/%3E%3Ccircle cx='32' cy='32' r='3' fill='red'/%3E%3Ccircle cx='37' cy='32' r='3' fill='red'/%3E%3C/svg%3E"
-    />
-
-    <title>Сервис клиентов</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-      :root {
-        --bg: #f4f6fa;
-
-        --surface: #ffffff;
-
-        --surface-soft: #f8fafc;
-
-        --border: #e5e7eb;
-
-        --text: #111827;
-
-        --muted: #6b7280;
-
-        --primary: #2563eb;
-
-        --primary-dark: #1d4ed8;
-
-        --danger: #dc2626;
-
-        --danger-dark: #b91c1c;
-
-        --success: #16a34a;
-
-        --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
-
-        --radius: 18px;
-      }
-
       * {
         box-sizing: border-box;
       }
 
       body {
         margin: 0;
-
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
-
-        background: var(--bg);
-
-        color: var(--text);
+        font-family: Arial, sans-serif;
+        background: #f4f1fb;
+        color: #1d1c1f;
       }
 
-      button,
-      input,
-      select,
-      textarea {
-        font: inherit;
+      .login-screen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
       }
 
-      button {
-        border: 0;
-
-        cursor: pointer;
+      .login-box,
+      .card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
       }
 
-      .app {
-        width: min(1180px, calc(100% - 32px));
-
-        margin: 0 auto;
-
-        padding: 28px 0 48px;
+      .login-box {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px;
       }
 
-      .login-card {
-        width: min(420px, 100%);
-
-        margin: 10vh auto 0;
-
-        padding: 32px;
-
-        background: var(--surface);
-
-        border: 1px solid var(--border);
-
-        border-radius: 24px;
-
-        box-shadow: var(--shadow);
-      }
-
-      .brand {
-        margin-bottom: 24px;
-      }
-
-      .brand h1 {
+      h1 {
         margin: 0 0 8px;
-
-        font-size: 30px;
-
-        letter-spacing: -0.03em;
       }
 
-      .brand p {
-        margin: 0;
+      .page-title {
+        font-size: 30px;
+      }
 
-        color: var(--muted);
-
-        line-height: 1.5;
+      .page-description,
+      .muted {
+        color: #777;
       }
 
       .field {
-        margin-bottom: 14px;
+        margin-bottom: 15px;
       }
 
       .field label {
         display: block;
-
-        margin: 0 0 7px;
-
-        font-size: 13px;
-
-        font-weight: 650;
-
-        color: #374151;
+        margin-bottom: 7px;
+        font-weight: 600;
       }
 
       input,
+      textarea,
       select,
-      textarea {
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea,
+      select {
         width: 100%;
-
         padding: 12px 14px;
-
-        border: 1px solid var(--border);
-
-        border-radius: 12px;
-
-        background: #fff;
-
-        color: var(--text);
-
+        border: 1px solid #ddd;
+        border-radius: 10px;
         outline: none;
-
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
-      }
-
-      input:focus,
-      select:focus,
-      textarea:focus {
-        border-color: #93c5fd;
-
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        background: #fff;
       }
 
       textarea {
-        min-height: 96px;
-
+        min-height: 120px;
         resize: vertical;
       }
 
-      .button {
-        display: inline-flex;
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: #b9a8df;
+      }
 
-        align-items: center;
+      button {
+        cursor: pointer;
+      }
 
-        justify-content: center;
+      .button,
+      .save-button {
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 18px;
+        font-weight: 600;
+      }
 
-        gap: 7px;
-
-        min-height: 42px;
-
-        padding: 10px 15px;
-
-        border-radius: 11px;
-
-        background: var(--primary);
-
+      .button-primary,
+      .save-button {
+        background: #1d1c1f;
         color: #fff;
-
-        font-weight: 650;
-
-        transition:
-          background 0.15s,
-          transform 0.05s;
       }
 
-      .button:hover {
-        background: var(--primary-dark);
-      }
-
-      .button:active {
-        transform: translateY(1px);
-      }
-
-      .button.secondary {
-        background: #eef2f7;
-
-        color: #374151;
-      }
-
-      .button.secondary:hover {
-        background: #e5e7eb;
-      }
-
-      .button.danger {
-        background: var(--danger);
-      }
-
-      .button.danger:hover {
-        background: var(--danger-dark);
-      }
-
-      .button.ghost {
-        background: transparent;
-
-        color: #4b5563;
-      }
-
-      .button.ghost:hover {
-        background: #f3f4f6;
-      }
-
-      .button.small {
-        min-height: 36px;
-
-        padding: 8px 11px;
-
-        font-size: 13px;
-      }
-
-      .button.full {
+      .button-primary {
         width: 100%;
       }
 
       .error {
-        margin-top: 12px;
-
-        color: var(--danger);
-
+        color: #d00000;
+        margin-top: 15px;
         font-size: 14px;
       }
 
-      .topbar {
-        display: flex;
-
-        align-items: center;
-
-        justify-content: space-between;
-
-        gap: 16px;
-
-        margin-bottom: 22px;
+      .app {
+        display: none;
+        min-height: 100vh;
       }
 
-      .topbar-title {
-        cursor: pointer;
+      .sidebar {
+        width: 250px;
+        background: #fff;
+        border-right: 1px solid #e8e4ef;
+        padding: 22px 15px;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        overflow-y: auto;
       }
 
-      .topbar-title h1 {
-        margin: 0;
-
-        font-size: 28px;
-
-        letter-spacing: -0.03em;
-      }
-
-      .topbar-title p {
-        margin: 4px 0 0;
-
-        color: var(--muted);
-
-        font-size: 14px;
-      }
-
-      .topbar-actions {
-        display: flex;
-
-        gap: 8px;
-
-        flex-wrap: wrap;
-
-        justify-content: flex-end;
-      }
-
-      .toolbar {
-        display: grid;
-
-        grid-template-columns: minmax(220px, 1.5fr) repeat(
-            3,
-            minmax(150px, 1fr)
-          );
-
-        gap: 10px;
-
-        margin-bottom: 18px;
-      }
-
-      .toolbar input,
-      .toolbar select {
-        background: var(--surface);
-      }
-
-      .panel {
-        background: var(--surface);
-
-        border: 1px solid var(--border);
-
-        border-radius: var(--radius);
-
-        box-shadow: var(--shadow);
-
-        padding: 20px;
-
-        margin-bottom: 18px;
-      }
-
-      .panel-head {
-        display: flex;
-
-        align-items: center;
-
-        justify-content: space-between;
-
-        gap: 12px;
-
-        margin-bottom: 16px;
-      }
-
-      .panel-head h2,
-      .panel-head h3 {
-        margin: 0;
-
-        letter-spacing: -0.02em;
-      }
-
-      .panel-head p {
-        margin: 4px 0 0;
-
-        color: var(--muted);
-
-        font-size: 14px;
-      }
-
-      .cards {
-        display: grid;
-
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-
-        gap: 16px;
-      }
-
-      .client-card {
-        display: flex;
-
-        flex-direction: column;
-
-        min-height: 270px;
-
-        padding: 20px;
-
-        background: var(--surface);
-
-        border: 1px solid var(--border);
-
-        border-radius: var(--radius);
-
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
-      }
-
-      .client-card.status-work {
-        background: #fef3c7;
-        border-color: #f59e0b;
-      }
-
-      .client-card.status-success {
-        background: #dcfce7;
-        border-color: #22c55e;
-      }
-
-      .client-card.status-failed {
-        background: #fee2e2;
-        border-color: #ef4444;
-      }
-
-      .client-card.status-neutral {
-        background: var(--surface);
-      }
-
-      .cards.list-mode {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .client-list-row {
-        display: grid;
-        grid-template-columns:
-          minmax(180px, 1.2fr) minmax(140px, 1fr) minmax(140px, 1fr)
-          minmax(260px, 1.6fr) auto;
-        gap: 16px;
-        align-items: center;
-        width: 100%;
-        padding: 13px 16px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
-      }
-
-      .client-list-row.status-work {
-        background: #fef3c7;
-        border-color: #f59e0b;
-      }
-
-      .client-list-row.status-success {
-        background: #dcfce7;
-        border-color: #22c55e;
-      }
-
-      .client-list-row.status-failed {
-        background: #fee2e2;
-        border-color: #ef4444;
-      }
-
-      .client-list-name {
-        min-width: 0;
-      }
-
-      .client-list-name h2 {
-        margin: 0 0 4px;
-        font-size: 16px;
-      }
-
-      .client-list-cell {
-        min-width: 0;
-      }
-
-      .client-list-cell .label {
-        margin-bottom: 2px;
-      }
-
-      .client-list-cell .value {
-        font-size: 14px;
-      }
-
-      .client-list-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-
-      .client-list-actions .button {
-        width: auto !important;
-        margin: 0 !important;
-        white-space: nowrap;
-      }
-
-      .last-interaction-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 8px;
-        font-size: 13px;
+      .logo {
+        font-size: 21px;
         font-weight: 700;
-        color: #1d4ed8;
-        text-decoration: none;
+        margin: 0 10px 25px;
       }
 
-      .last-interaction-link:hover {
-        text-decoration: underline;
+      .logo span {
+        color: #8c70c7;
       }
 
-      .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-
-      .stat-card {
-        padding: 16px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-      }
-
-      .stat-card .stat-number {
-        margin-top: 4px;
-        font-size: 24px;
-        font-weight: 800;
-      }
-
-      .reminder-box {
-        margin-top: 10px;
-        padding: 10px 12px;
+      .menu-button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        padding: 12px 13px;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.65);
-        border: 1px solid rgba(15, 23, 42, 0.08);
+        margin-bottom: 5px;
+        color: #444;
       }
 
-      .reminder-overdue {
-        border-color: #ef4444;
+      .menu-button:hover,
+      .menu-button.active {
+        background: #ede6fa;
+        color: #5c438f;
       }
 
-      .reminder-today {
-        border-color: #f59e0b;
-      }
-
-      .view-toggle {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-
-      .view-toggle .button.active {
-        background: #dbeafe;
-        color: #1d4ed8;
-      }
-
-      @media (max-width: 900px) {
-        .client-list-row {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .client-list-actions {
-          grid-column: 1 / -1;
-          justify-content: flex-start;
-        }
-
-        .stats-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      .client-card h2 {
-        margin: 0 0 14px;
-
-        font-size: 20px;
-
-        letter-spacing: -0.02em;
-      }
-
-      .info {
-        margin: 0 0 12px;
-      }
-
-      .label {
-        margin-bottom: 3px;
-
-        color: var(--muted);
-
-        font-size: 12px;
-
+      .menu-button.active {
         font-weight: 600;
       }
 
-      .value {
-        line-height: 1.45;
-
-        overflow-wrap: anywhere;
+      .sidebar-separator {
+        height: 1px;
+        background: #eee;
+        margin: 15px 5px;
       }
 
-      .client-card .button {
-        margin-top: auto;
-
+      .logout {
         width: 100%;
+        border: 0;
+        padding: 11px;
+        border-radius: 10px;
+        background: #f5f5f5;
+        margin-top: 15px;
       }
 
-      .empty {
-        padding: 42px 20px;
-
-        text-align: center;
-
-        color: var(--muted);
-
-        background: var(--surface);
-
-        border: 1px dashed var(--border);
-
-        border-radius: var(--radius);
+      .content {
+        margin-left: 250px;
+        padding: 35px;
+        max-width: 1200px;
       }
 
-      .form-grid {
-        display: grid;
-
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        gap: 14px;
+      .section {
+        display: none;
       }
 
-      .form-grid .full-width {
-        grid-column: 1 / -1;
+      .section.active {
+        display: block;
       }
 
-      .form-actions {
-        display: flex;
-
-        gap: 8px;
-
-        flex-wrap: wrap;
-
-        margin-top: 4px;
-      }
-
-      .detail-card {
-        background: var(--surface);
-
-        border: 1px solid var(--border);
-
-        border-radius: var(--radius);
-
-        box-shadow: var(--shadow);
-
+      .card {
         padding: 24px;
-      }
-
-      .back-button {
-        margin-bottom: 18px;
-      }
-
-      .detail-header {
-        display: flex;
-
-        justify-content: space-between;
-
-        gap: 16px;
-
-        align-items: flex-start;
-
         margin-bottom: 20px;
       }
 
-      .detail-header h2 {
-        margin: 0 0 7px;
-
-        font-size: 28px;
-
-        letter-spacing: -0.03em;
+      .card h2 {
+        margin-top: 0;
       }
 
-      .detail-header p {
-        margin: 0;
-
-        color: var(--muted);
+      .status {
+        margin: 12px 0;
+        color: #3d7d4d;
       }
 
-      .detail-actions {
-        display: flex;
-
-        gap: 8px;
-
-        flex-wrap: wrap;
-
-        justify-content: flex-end;
-      }
-
-      .subsection {
-        margin-top: 28px;
-
-        padding-top: 24px;
-
-        border-top: 1px solid var(--border);
-      }
-
-      .interaction {
-        padding: 18px;
-
-        margin-top: 12px;
-
-        background: var(--surface-soft);
-
-        border: 1px solid var(--border);
-
+      .block {
+        border: 1px solid #e5e0ee;
         border-radius: 14px;
-      }
-
-      .interaction-edit {
-        margin-top: 12px;
-        padding: 14px;
+        padding: 18px;
+        margin-bottom: 16px;
         background: #fff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
       }
 
-      .interaction-head {
+      .block-head {
         display: flex;
-
         justify-content: space-between;
-
         align-items: center;
-
         gap: 10px;
-
         margin-bottom: 12px;
       }
 
-      .interaction-title {
+      .block-title {
         font-weight: 700;
       }
 
-      .badge {
-        display: inline-flex;
-
-        align-items: center;
-
-        padding: 5px 9px;
-
-        border-radius: 999px;
-
-        background: #eff6ff;
-
-        color: #1d4ed8;
-
-        font-size: 12px;
-
-        font-weight: 700;
+      .danger,
+      .danger-button {
+        border: 0;
+        background: #fff0f0;
+        color: #b00000;
+        border-radius: 8px;
+        padding: 8px 12px;
       }
 
-      .link-row {
-        display: flex;
-
-        flex-wrap: wrap;
-
-        gap: 8px;
-
-        margin-top: 12px;
-      }
-
-      .settings-nav {
-        display: flex;
-
-        gap: 8px;
-
-        flex-wrap: wrap;
-
-        margin-bottom: 18px;
-      }
-
-      .settings-tab {
-        min-height: 40px;
-
-        padding: 9px 13px;
-
+      .image-preview {
+        max-width: 280px;
+        max-height: 180px;
         border-radius: 10px;
-
-        background: #eef2f7;
-
-        color: #4b5563;
-
-        font-weight: 650;
+        display: block;
+        margin-top: 10px;
       }
 
-      .settings-tab.active {
-        background: #dbeafe;
-
-        color: #1d4ed8;
+      .buttons-box {
+        margin-top: 16px;
+        padding: 14px;
+        background: #f8f6fc;
+        border-radius: 12px;
       }
 
-      .toolbar-actions {
+      .button-row {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr auto;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+
+      .add-button {
+        border: 0;
+        background: #ede6fa;
+        color: #5c438f;
+        border-radius: 9px;
+        padding: 9px 12px;
+      }
+
+      .remove-button {
+        border: 0;
+        background: #fff0f0;
+        color: #b00000;
+        border-radius: 9px;
+        padding: 9px 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .hint {
+        font-size: 13px;
+        color: #777;
+      }
+
+      /* ======================================================
+         МЕНЮ
+      ====================================================== */
+
+      .menu-item {
+        border: 1px solid #e5e0ee;
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        background: #fff;
+      }
+
+      .menu-item-grid {
+        display: grid;
+        grid-template-columns: 1fr 130px 110px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .menu-item-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .menu-drag {
+        font-size: 20px;
+        color: #999;
+        cursor: default;
+      }
+
+      .menu-section-key {
+        font-size: 12px;
+        color: #888;
+        margin-top: 7px;
+      }
+
+      .menu-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      .small-button {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 12px;
+        background: #ede6fa;
+        color: #5c438f;
+        font-weight: 600;
+      }
+
+      .small-dark {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 12px;
+        background: #1d1c1f;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .menu-delete {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 12px;
+        background: #fff0f0;
+        color: #b00000;
+        font-weight: 600;
+      }
+
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+      }
+
+      .switch input {
+        width: auto;
+      }
+
+      .new-menu-box {
+        background: #f8f6fc;
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 20px;
+      }
+
+      .new-menu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 100px;
+        gap: 10px;
+      }
+
+      /* ======================================================
+         ПОДМЕНЮ
+      ====================================================== */
+
+      .submenu-box {
+        display: none;
+        margin-top: 16px;
+        padding: 18px;
+        background: #f8f6fc;
+        border-radius: 14px;
+        border: 1px solid #e5e0ee;
+      }
+
+      .submenu-box.open {
+        display: block;
+      }
+
+      .submenu-header {
+        margin-bottom: 15px;
+      }
+
+      .submenu-header h3 {
+        margin: 0 0 6px;
+      }
+
+      .submenu-note {
+        font-size: 13px;
+        color: #777;
+        line-height: 1.5;
+      }
+
+      .submenu-item {
+        background: #fff;
+        border: 1px solid #e5e0ee;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+
+      .submenu-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 190px 1.4fr 90px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .submenu-actions {
         display: flex;
         gap: 8px;
         flex-wrap: wrap;
         margin-top: 10px;
       }
 
-      .topic-tag-wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
+      .submenu-type-note {
+        font-size: 12px;
+        color: #777;
         margin-top: 5px;
       }
 
-      .topic-tag {
-        display: inline-flex;
-        align-items: center;
-        width: fit-content;
-        max-width: 100%;
-        padding: 5px 10px;
-        border-radius: 999px;
-        font-size: 12px;
-        font-weight: 700;
-        line-height: 1.2;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        overflow-wrap: anywhere;
-      }
-
-      .topic-color-input {
-        width: 38px;
-        height: 32px;
-        padding: 2px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
+      .submenu-empty {
+        padding: 15px;
         background: #fff;
-        cursor: pointer;
-        flex-shrink: 0;
+        border-radius: 10px;
+        color: #777;
+        margin-bottom: 12px;
       }
 
-      .setting-topic {
+      .submenu-add-box {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e0ee;
+      }
+
+      /* ======================================================
+         НОВЫЙ МЕНЕДЖЕР УСЛУГ ВНУТРИ РАЗДЕЛА
+      ====================================================== */
+
+      .inline-submenu-box {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #e5e0ee;
+        border-radius: 14px;
+      }
+
+      .inline-submenu-header {
+        margin-bottom: 15px;
+      }
+
+      .inline-submenu-header h2 {
+        margin: 0 0 7px;
+      }
+
+      .inline-submenu-item {
+        border: 1px solid #e5e0ee;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 12px;
+        background: #faf9fd;
+      }
+
+      .inline-submenu-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 190px 1.2fr 90px;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .inline-submenu-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .inline-submenu-empty {
+        padding: 15px;
+        border-radius: 10px;
+        background: #f8f6fc;
+        color: #777;
+        margin-bottom: 12px;
+      }
+
+      .inline-submenu-type-note {
+        min-height: 44px;
+        padding: 12px 14px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #fff;
+        font-size: 13px;
+        color: #777;
         display: flex;
         align-items: center;
+      }
+
+      /* ======================================================
+         РАССЫЛКИ
+      ====================================================== */
+
+      .broadcast-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #f1f1f1;
+      }
+
+      .broadcast-status.draft {
+        background: #f1f1f1;
+        color: #555;
+      }
+
+      .broadcast-status.sending {
+        background: #fff4cc;
+        color: #8a6500;
+      }
+
+      .broadcast-status.sent {
+        background: #e8f7eb;
+        color: #26733a;
+      }
+
+      .broadcast-status.partial {
+        background: #fff0d6;
+        color: #8a5b00;
+      }
+
+      .broadcast-status.failed {
+        background: #ffe8e8;
+        color: #a00000;
+      }
+
+      .broadcast-status.no_recipients {
+        background: #eee8fa;
+        color: #654c99;
+      }
+
+      .broadcast-list {
+        display: flex;
+        flex-direction: column;
         gap: 10px;
+      }
+
+      .broadcast-item {
+        border: 1px solid #e5e0ee;
+        border-radius: 12px;
+        padding: 14px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+
+      .broadcast-info {
         min-width: 0;
       }
 
-      .client-meta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        align-items: center;
-        margin: -4px 0 14px;
-      }
-
-      .rating {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: #92400e;
-        font-size: 13px;
+      .broadcast-title {
         font-weight: 700;
+        margin-bottom: 7px;
       }
 
-      .interaction-date {
-        color: var(--muted);
+      .broadcast-meta {
+        color: #777;
         font-size: 13px;
-        font-weight: 600;
+        line-height: 1.5;
       }
 
-      .copy-status {
-        margin-top: 8px;
-        color: var(--success);
-        font-size: 13px;
-        font-weight: 600;
-      }
-
-      .setting-list {
-        display: grid;
-
-        gap: 9px;
-      }
-
-      .setting-item {
+      .broadcast-actions {
         display: flex;
-
-        align-items: center;
-
-        justify-content: space-between;
-
-        gap: 12px;
-
-        padding: 12px 14px;
-
-        border: 1px solid var(--border);
-
-        border-radius: 12px;
-
-        background: #fff;
-      }
-
-      .setting-name {
-        font-weight: 600;
-
-        overflow-wrap: anywhere;
-      }
-
-      .setting-actions {
-        display: flex;
-
-        gap: 6px;
-
+        gap: 8px;
+        flex-wrap: wrap;
         flex-shrink: 0;
       }
 
-      .muted {
-        color: var(--muted);
-
-        font-size: 14px;
+      .send-button {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 12px;
+        background: #1d1c1f;
+        color: #fff;
+        font-weight: 600;
       }
 
-      .hidden {
-        display: none !important;
+      .recipient-box {
+        padding: 18px;
+        border-radius: 14px;
+        background: #f8f6fc;
+        margin-top: 15px;
       }
 
-      @media (max-width: 820px) {
-        .toolbar {
+      .recipient-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #5c438f;
+        margin: 5px 0 10px;
+      }
+
+      .send-warning {
+        padding: 14px;
+        border-radius: 10px;
+        background: #fff8df;
+        color: #705500;
+        margin-top: 15px;
+        display: block;
+      }
+
+      .broadcast-preview {
+        border: 1px solid #e5e0ee;
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 18px;
+        background: #faf9fd;
+      }
+
+      .broadcast-preview img {
+        max-width: 300px;
+        max-height: 220px;
+        border-radius: 12px;
+        display: block;
+        margin: 10px 0;
+      }
+
+      .broadcast-preview-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .preview-button {
+        background: #ede6fa;
+        color: #5c438f;
+        padding: 9px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .submenu-grid,
+        .inline-submenu-grid {
           grid-template-columns: 1fr 1fr;
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 750px) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          height: auto;
+        }
+
         .app {
-          width: min(100% - 20px, 1180px);
-
-          padding: 16px 0 30px;
+          display: block;
         }
 
-        .login-card {
-          margin-top: 5vh;
-
-          padding: 22px;
-
-          border-radius: 18px;
+        .content {
+          margin-left: 0;
+          padding: 20px;
         }
 
-        .topbar {
-          align-items: flex-start;
+        .button-row,
+        .menu-item-grid,
+        .new-menu-grid,
+        .submenu-grid,
+        .inline-submenu-grid {
+          grid-template-columns: 1fr;
+        }
 
+        .broadcast-item {
           flex-direction: column;
+          align-items: flex-start;
         }
 
-        .topbar-actions {
-          width: 100%;
-
-          display: grid;
-
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .topbar-actions .button {
+        .broadcast-actions {
           width: 100%;
         }
 
-        .toolbar {
-          grid-template-columns: 1fr;
-        }
-
-        .cards {
-          grid-template-columns: 1fr;
-        }
-
-        .client-list-row {
-          grid-template-columns: 1fr;
-        }
-
-        .client-list-actions {
-          grid-column: auto;
-          justify-content: stretch;
-        }
-
-        .client-list-actions .button {
+        .broadcast-actions button {
           flex: 1;
         }
 
-        .stats-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .form-grid {
+        .broadcast-preview-buttons {
           grid-template-columns: 1fr;
-        }
-
-        .form-grid .full-width {
-          grid-column: auto;
-        }
-
-        .detail-card,
-        .panel {
-          padding: 16px;
-        }
-
-        .detail-header {
-          flex-direction: column;
-        }
-
-        .detail-actions {
-          width: 100%;
-        }
-
-        .detail-actions .button {
-          width: 100%;
-        }
-
-        .setting-item {
-          align-items: flex-start;
-
-          flex-direction: column;
-        }
-
-        .setting-actions {
-          width: 100%;
-        }
-
-        .setting-actions .button {
-          flex: 1;
-        }
-
-        .form-actions .button {
-          width: 100%;
         }
       }
     </style>
   </head>
 
   <body>
-    <div class="app">
-      <!-- LOGIN -->
+    <!-- ======================================================
+       АВТОРИЗАЦИЯ
+    ======================================================= -->
 
-      <div id="login" class="login-card">
-        <div class="brand">
-          <h1>Сервис клиентов</h1>
+    <div class="login-screen" id="loginScreen">
+      <div class="login-box">
+        <h1>Кабинет бота</h1>
 
-          <p>Ваше рабочее пространство для клиентов и обращений.</p>
+        <p class="muted">Войдите под своей учётной записью Supabase.</p>
+
+        <div class="field">
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="Ваш email" />
         </div>
 
         <div class="field">
-          <label for="email">Email</label>
-
-          <input
-            id="email"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-          />
+          <label>Пароль</label>
+          <input id="loginPassword" type="password" placeholder="Ваш пароль" />
         </div>
 
-        <div class="field">
-          <label for="password">Пароль</label>
+        <button class="button button-primary" onclick="login()">Войти</button>
 
-          <input
-            id="password"
-            type="password"
-            placeholder="Введите пароль"
-            autocomplete="current-password"
-          />
-        </div>
-
-        <button id="loginButton" class="button full">Войти</button>
-
-        <div id="loginError" class="error"></div>
-      </div>
-
-      <!-- APP -->
-
-      <div id="app" class="hidden">
-        <header class="topbar">
-          <div class="topbar-title" onclick="showClientsList()">
-            <h1>Клиенты</h1>
-
-            <p>Клиентская база и история обращений</p>
-          </div>
-
-          <div class="topbar-actions">
-            <button class="button secondary" onclick="showSettings()">
-              ⚙ Настройки
-            </button>
-
-            <button class="button secondary" onclick="logout()">Выйти</button>
-          </div>
-        </header>
-
-        <!-- CLIENT LIST -->
-
-        <div id="clientsPage">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>Клиенты</h2>
-
-                <p>Ищите клиентов и фильтруйте обращения.</p>
-              </div>
-
-              <div class="topbar-actions">
-                <div class="view-toggle">
-                  <button
-                    id="cardsViewButton"
-                    class="button secondary small active"
-                    onclick="setClientsView('cards')"
-                  >
-                    ▦ Карточки
-                  </button>
-                  <button
-                    id="listViewButton"
-                    class="button secondary small"
-                    onclick="setClientsView('list')"
-                  >
-                    ☷ Список
-                  </button>
-                </div>
-                <button class="button secondary small" onclick="toggleStats()">
-                  📊 Статистика
-                </button>
-                <button class="button" onclick="showAddClientForm()">
-                  + Добавить клиента
-                </button>
-              </div>
-            </div>
-
-            <div id="addClientForm" class="hidden">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="newClientName">Имя</label>
-
-                  <input id="newClientName" placeholder="Имя клиента" />
-                </div>
-
-                <div class="field">
-                  <label for="newClientPhone">Телефон</label>
-
-                  <input id="newClientPhone" placeholder="+7 ..." />
-                </div>
-
-                <div class="field">
-                  <label for="newClientEmail">Email</label>
-
-                  <input
-                    id="newClientEmail"
-                    type="email"
-                    placeholder="email@example.com"
-                  />
-                </div>
-
-                <div class="field full-width">
-                  <label for="newClientComment">Комментарий</label>
-
-                  <textarea
-                    id="newClientComment"
-                    placeholder="Короткая заметка о клиенте"
-                  ></textarea>
-                </div>
-              </div>
-
-              <div class="form-actions">
-                <button class="button" onclick="addClient()">
-                  Сохранить клиента
-                </button>
-
-                <button class="button secondary" onclick="hideAddClientForm()">
-                  Отмена
-                </button>
-              </div>
-            </div>
-
-            <div class="toolbar">
-              <input
-                id="search"
-                placeholder="Поиск по имени, телефону или email"
-              />
-
-              <select id="sourceFilter">
-                <option value="">Все источники</option>
-              </select>
-
-              <select id="topicFilter">
-                <option value="">Все темы</option>
-              </select>
-
-              <select id="resultFilter">
-                <option value="">Все результаты</option>
-              </select>
-
-              <select id="reminderFilter">
-                <option value="">Все клиенты</option>
-                <option value="with-reminder">С напоминаниями</option>
-              </select>
-            </div>
-
-            <div class="toolbar-actions">
-              <button
-                class="button secondary small"
-                onclick="downloadClientsCsv()"
-              >
-                ⬇ Скачать список
-              </button>
-
-              <button class="button ghost small" onclick="resetFilters()">
-                Сбросить фильтры
-              </button>
-            </div>
-          </div>
-
-          <div id="statsPanel" class="hidden"></div>
-
-          <div id="cards" class="cards">
-            <div class="empty">Загрузка клиентов...</div>
-          </div>
-        </div>
-
-        <!-- CLIENT DETAILS -->
-
-        <div id="clientDetails" class="hidden"></div>
-
-        <!-- SETTINGS -->
-
-        <div id="settings" class="hidden">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>Настройки</h2>
-
-                <p>Настройте свои источники, темы и результаты обращений.</p>
-              </div>
-
-              <button class="button secondary" onclick="showClientsList()">
-                ← К клиентам
-              </button>
-            </div>
-
-            <div class="settings-nav">
-              <button
-                id="settingsTabSources"
-                class="settings-tab active"
-                onclick="showSettingsTab('sources')"
-              >
-                Источники
-              </button>
-
-              <button
-                id="settingsTabTopics"
-                class="settings-tab"
-                onclick="showSettingsTab('topics')"
-              >
-                Темы
-              </button>
-
-              <button
-                id="settingsTabResults"
-                class="settings-tab"
-                onclick="showSettingsTab('results')"
-              >
-                Результаты
-              </button>
-            </div>
-
-            <div id="settingsSources"></div>
-
-            <div id="settingsTopics" class="hidden"></div>
-
-            <div id="settingsResults" class="hidden"></div>
-          </div>
-        </div>
+        <div class="error" id="loginError"></div>
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- ======================================================
+       ПРИЛОЖЕНИЕ
+    ======================================================= -->
+
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <div class="logo">VIP-SIM <span>BOT</span></div>
+
+        <button
+          class="menu-button active"
+          onclick="showSection('mainMenu', this)"
+        >
+          🏠 Главное меню
+        </button>
+
+        <button class="menu-button" onclick="showSection('menuManager', this)">
+          🧩 Меню бота
+        </button>
+
+        <div class="sidebar-separator"></div>
+
+        <div id="dynamicSidebar"></div>
+
+        <div class="sidebar-separator"></div>
+
+        <button class="menu-button" onclick="showSection('broadcast', this)">
+          📢 Рассылка
+        </button>
+
+        <button class="logout" onclick="logout()">Выйти</button>
+      </aside>
+
+      <main class="content">
+        <!-- ==================================================
+           ГЛАВНОЕ МЕНЮ
+        =================================================== -->
+
+        <section class="section active" id="mainMenu">
+          <h1 class="page-title">Главное меню</h1>
+
+          <p class="page-description">
+            Здесь можно изменить приветствие бота. Названия и порядок кнопок
+            теперь управляются в разделе «Меню бота».
+          </p>
+
+          <div class="card">
+            <div class="field">
+              <label>Приветствие</label>
+
+              <textarea
+                id="welcomeText"
+                placeholder="Введите приветствие..."
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="save-button" onclick="saveWelcome()">
+                Сохранить приветствие
+              </button>
+            </div>
+
+            <div class="status" id="welcomeStatus"></div>
+          </div>
+
+          <!-- ==================================================
+             ПОДПИСЧИКИ БОТА
+          =================================================== -->
+
+          <div class="card">
+            <h2>👥 Подписчики бота</h2>
+
+            <div
+              class="recipient-number"
+              id="dashboardSubscriberCount"
+            >
+              —
+            </div>
+
+            <div class="hint">
+              Пользователи, которые запускали @vipsim_bot
+            </div>
+
+            <div class="actions">
+              <button
+                class="small-button"
+                onclick="loadDashboardSubscriberCount()"
+              >
+                Обновить количество
+              </button>
+            </div>
+
+            <div
+              class="status"
+              id="dashboardSubscriberStatus"
+            ></div>
+          </div>
+        </section>
+
+        <!-- ==================================================
+           УПРАВЛЕНИЕ МЕНЮ
+        =================================================== -->
+
+        <section class="section" id="menuManager">
+          <h1 class="page-title">Меню бота</h1>
+
+          <p class="page-description">
+            Здесь можно добавлять, удалять, переименовывать, включать и
+            выключать пункты главного меню Telegram-бота. Для каждого пункта
+            также можно создать отдельное подменю.
+          </p>
+
+          <div class="card">
+            <h2>Пункты меню</h2>
+
+            <p class="hint">
+              Порядок определяется числом. Меньшее число — выше в меню.
+            </p>
+
+            <div id="menuManagerList"></div>
+
+            <div class="status" id="menuManagerStatus"></div>
+
+            <div class="new-menu-box">
+              <h3>Добавить новый пункт</h3>
+
+              <p class="hint">
+                Например: «📸 Аксессуары». Технический ключ создаётся
+                автоматически.
+              </p>
+
+              <div class="new-menu-grid">
+                <input id="newMenuTitle" placeholder="Название пункта" />
+
+                <input
+                  id="newMenuSectionKey"
+                  placeholder="Технический ключ (необязательно)"
+                />
+
+                <input
+                  id="newMenuOrder"
+                  type="number"
+                  min="1"
+                  value="99"
+                  placeholder="Порядок"
+                />
+              </div>
+
+              <div class="actions">
+                <button class="save-button" onclick="addMenuItem()">
+                  ＋ Добавить пункт
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================
+           ДИНАМИЧЕСКИЕ РАЗДЕЛЫ
+        =================================================== -->
+
+        <div id="dynamicSections"></div>
+
+        <!-- ==================================================
+           РАЗДЕЛЫ КАРТОЧЕК ПОДМЕНЮ
+        =================================================== -->
+
+        <div id="submenuContentSections"></div>
+
+        <!-- ==================================================
+           РАССЫЛКА
+        =================================================== -->
+
+        <section class="section" id="broadcast">
+          <h1 class="page-title">📢 Рассылка</h1>
+
+          <p class="page-description">
+            Создавайте рассылки для клиентов Telegram-бота.
+          </p>
+
+          <div class="card">
+            <h2>Новая рассылка</h2>
+
+            <div class="field">
+              <label>Заголовок</label>
+
+              <input
+                id="broadcastTitle"
+                placeholder="Например: Новые тарифы МТС"
+              />
+            </div>
+
+            <div class="field">
+              <label>Текст сообщения</label>
+
+              <textarea
+                id="broadcastText"
+                placeholder="Текст, который получат клиенты..."
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label>Изображение</label>
+
+              <input
+                id="broadcastImageFile"
+                type="file"
+                accept="image/*"
+                onchange="previewBroadcastImage(this)"
+              />
+
+              <input id="broadcastImageUrl" type="hidden" />
+
+              <div id="broadcastImagePreview"></div>
+            </div>
+
+            <div class="buttons-box">
+              <strong>Кнопки</strong>
+
+              <p class="hint">Кнопки будут отображаться по 2 в ряд.</p>
+
+              <div id="broadcastButtonList"></div>
+
+              <button class="add-button" onclick="addBroadcastButton()">
+                ＋ Добавить кнопку
+              </button>
+            </div>
+
+            <div class="actions">
+              <button class="save-button" onclick="saveBroadcast()">
+                Сохранить черновик
+              </button>
+
+              <button class="button" onclick="previewBroadcast()">
+                Предпросмотр
+              </button>
+
+              <button class="button" onclick="clearBroadcastEditor()">
+                Очистить
+              </button>
+            </div>
+
+            <div class="status" id="broadcastEditorStatus"></div>
+
+            <div class="recipient-box">
+              <div class="muted">Получателей Telegram-бота</div>
+
+              <div class="recipient-number" id="recipientCount">—</div>
+
+              <button class="small-button" onclick="loadRecipientCount()">
+                Обновить количество
+              </button>
+
+              <div class="send-warning" id="recipientWarning"></div>
+            </div>
+
+            <div
+              class="broadcast-preview"
+              id="broadcastPreview"
+              style="display: none"
+            ></div>
+          </div>
+
+          <div class="card">
+            <div class="block-head">
+              <div>
+                <h2 style="margin: 0">Сохранённые рассылки</h2>
+
+                <div class="hint">
+                  Черновики и результаты предыдущих отправок.
+                </div>
+              </div>
+
+              <button class="small-button" onclick="loadBroadcasts()">
+                Обновить
+              </button>
+            </div>
+
+            <div class="broadcast-list" id="broadcastList">
+              <div class="muted">Загружаем...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <script>
+      /* ========================================================
+         SUPABASE
+      ======================================================== */
+
       const SUPABASE_URL = "https://cgmafprlztqagnzffzgs.supabase.co";
 
-      const SUPABASE_KEY = "sb_publishable_2Swng6qIYXp57nTSqjYVdA_wb16gSE5";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_2Swng6qIYXp57nTSqjYVdA_wb16gSE5";
 
-      const supabaseClient = window.supabase.createClient(
+      const supabaseClient = supabase.createClient(
         SUPABASE_URL,
-
-        SUPABASE_KEY,
-        {
-          auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true,
-          },
-        },
+        SUPABASE_ANON_KEY,
       );
 
-      const cards = document.getElementById("cards");
+      const BROADCAST_FUNCTION =
+        SUPABASE_URL + "/functions/v1/client-broadcast";
 
-      const search = document.getElementById("search");
+      /* ========================================================
+         ДАННЫЕ
+      ======================================================== */
 
-      let clients = [];
+      let menuItems = [];
 
-      let settingsData = { sources: [], topics: [], results: [] };
-      let clientsView = localStorage.getItem("clientsView") || "cards";
-      let reminders = {};
+      let contentCache = {};
 
-      function normalizeText(value) {
-        return String(value || "")
-          .trim()
-          .replace(/\s+/g, " ")
-          .toLowerCase();
-      }
+      let editingBroadcastId = null;
 
-      function normalizePhone(value) {
-        return String(value || "").replace(/\D/g, "");
-      }
+      let submenuCache = {};
 
-      function formatDate(value) {
-        if (!value) return "—";
+      /* ========================================================
+         БЕЗОПАСНЫЙ HTML
+      ======================================================== */
 
-        const date = new Date(value);
-
-        if (Number.isNaN(date.getTime())) return "—";
-
-        return date.toLocaleString("ru-RU", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      }
-
-      function sortInteractions(interactions) {
-        return [...(interactions || [])].sort(
-          (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0),
-        );
-      }
-
-      function getLastInteraction(client) {
-        return sortInteractions(client.interactions || [])[0] || null;
-      }
-
-      function pluralize(number, one, few, many) {
-        const n = Math.abs(number) % 100;
-
-        const n1 = n % 10;
-
-        if (n > 10 && n < 20) return many;
-
-        if (n1 === 1) return one;
-
-        if (n1 >= 2 && n1 <= 4) return few;
-
-        return many;
-      }
-
-      function renderRating(count) {
-        if (!count) return '<span class="rating">☆ Нет обращений</span>';
-
-        const stars = "★".repeat(Math.min(count, 5));
-
-        const suffix = count > 5 ? "+" : "";
-
-        return `<span class="rating">${stars}${suffix} · ${count} ${pluralize(count, "обращение", "обращения", "обращений")}</span>`;
-      }
-
-      const TOPIC_COLORS = [
-        "#dbeafe",
-        "#dcfce7",
-        "#fef3c7",
-        "#fce7f3",
-        "#ede9fe",
-        "#cffafe",
-        "#ffedd5",
-        "#e0e7ff",
-        "#d1fae5",
-        "#fee2e2",
-        "#f3e8ff",
-        "#ccfbf1",
-      ];
-
-      function getAutoTopicColor(topicName) {
-        const topics = settingsData.topics || [];
-        const index = topics.findIndex((item) => item.name === topicName);
-        return TOPIC_COLORS[(index >= 0 ? index : 0) % TOPIC_COLORS.length];
-      }
-
-      function getTopicColor(topicName) {
-        const topic = (settingsData.topics || []).find(
-          (item) => item.name === topicName,
-        );
-        const savedColor = topic?.color;
-        if (!savedColor || savedColor.toLowerCase() === "#dbeafe")
-          return getAutoTopicColor(topicName);
-        return savedColor;
-      }
-
-      function hexToRgb(hex) {
-        const clean = String(hex || "").replace("#", "");
-
-        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
-
-        const value = parseInt(clean, 16);
-
-        return {
-          r: (value >> 16) & 255,
-          g: (value >> 8) & 255,
-          b: value & 255,
-        };
-      }
-
-      function getTopicTextColor(hex) {
-        const rgb = hexToRgb(hex);
-
-        if (!rgb) return "#1e3a8a";
-
-        const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
-
-        return luminance > 0.72 ? "#1f2937" : "#ffffff";
-      }
-
-      function renderTopicTag(topicName, color) {
-        const name = topicName || "—";
-
-        const background =
-          !color || color.toLowerCase() === "#dbeafe"
-            ? getTopicColor(topicName)
-            : color;
-
-        return `<span class="topic-tag" style="background:${escapeAttr(background)};color:${escapeAttr(getTopicTextColor(background))};">${escapeHtml(name)}</span>`;
-      }
-
-      async function loadClients() {
-        cards.innerHTML = '<div class="empty">Загружаем клиентов...</div>';
-
-        const { data, error } = await supabaseClient
-
-          .from("clients")
-
-          .select(
-            `*, interactions (id, source, topic, result, comment, created_at), contact_links (id, service, url, interaction_id)`,
-          )
-
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          console.error("Ошибка Supabase:", error);
-
-          cards.innerHTML =
-            '<div class="empty">Не удалось загрузить клиентов.</div>';
-
-          return;
-        }
-
-        clients = (data || []).map((client) => ({
-          ...client,
-
-          interactions: sortInteractions(client.interactions || []),
-        }));
-
-        renderClients(clients);
-      }
-
-      async function loadReminders() {
-        const { data, error } = await supabaseClient
-          .from("reminders")
-          .select("id, client_id, remind_at, text, completed, created_at")
-          .eq("completed", false)
-          .order("remind_at", { ascending: true });
-
-        if (error) {
-          console.error("Ошибка загрузки напоминаний:", error);
-          reminders = {};
-          return;
-        }
-
-        reminders = {};
-        (data || []).forEach((item) => {
-          // Пока в интерфейсе показываем одно ближайшее активное напоминание на клиента.
-          if (!reminders[item.client_id]) {
-            reminders[item.client_id] = {
-              id: item.id,
-              date: item.remind_at,
-              text: item.text || "",
-              completed: item.completed,
-            };
-          }
-        });
-      }
-
-      function getClientStatusClass(client) {
-        const last = getLastInteraction(client);
-        const result = normalizeText(last?.result);
-
-        if (!result) return "status-neutral";
-        if (result === "в работе") return "status-work";
-        if (result === "завершён успешно" || result === "завершен успешно")
-          return "status-success";
-        if (result === "завершён неуспешно" || result === "завершен неуспешно")
-          return "status-failed";
-
-        return "status-neutral";
-      }
-
-      function getLastInteractionLink(client) {
-        const last = getLastInteraction(client);
-        if (!last) return "";
-
-        const link = (client.contact_links || []).find(
-          (item) => item.interaction_id === last.id && normalizeUrl(item.url),
-        );
-
-        if (!link) return "";
-
-        const safeUrl = normalizeUrl(link.url);
-        if (!safeUrl) return "";
-
-        return `<a class="last-interaction-link" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer">🔗 Открыть переписку</a>`;
-      }
-
-      function renderReminder(client) {
-        const reminder = getReminder(client.id);
-        if (!reminder?.date) return "";
-
-        const when = new Date(reminder.date);
-        if (Number.isNaN(when.getTime())) return "";
-
-        const now = new Date();
-        const today = new Date(
-          now.getFullYear(),
-          now.getMonth(),
-          now.getDate(),
-        );
-        const reminderDay = new Date(
-          when.getFullYear(),
-          when.getMonth(),
-          when.getDate(),
-        );
-
-        const cls =
-          reminderDay < today
-            ? "reminder-overdue"
-            : reminderDay.getTime() === today.getTime()
-              ? "reminder-today"
-              : "";
-
-        const label =
-          reminderDay < today
-            ? "Просрочено"
-            : reminderDay.getTime() === today.getTime()
-              ? "Сегодня"
-              : "Напоминание";
-
-        return `<div class="reminder-box ${cls}"><strong>🔔 ${label}</strong><div style="margin-top:4px;">${escapeHtml(formatReminderDate(reminder.date))}</div><div style="margin-top:4px;">${escapeHtml(reminder.text || "Без описания")}</div></div>`;
-      }
-
-      function renderClients(list) {
-        cards.classList.toggle("list-mode", clientsView === "list");
-
-        if (!list.length) {
-          cards.innerHTML = '<div class="empty">Клиенты не найдены.</div>';
-          return;
-        }
-
-        const isList = clientsView === "list";
-
-        if (isList) {
-          cards.innerHTML = list
-            .map((client) => {
-              const last = getLastInteraction(client);
-              const count = (client.interactions || []).length;
-              const statusClass = getClientStatusClass(client);
-              const lastLink = getLastInteractionLink(client);
-
-              return `
-              <article class="client-list-row ${statusClass}">
-                <div class="client-list-name">
-                  <h2>${escapeHtml(client.name || "Без имени")}</h2>
-                  <div class="rating">${renderRating(count)}</div>
-                </div>
-
-                <div class="client-list-cell">
-                  <div class="label">Телефон</div>
-                  <div class="value">${escapeHtml(client.phone || "—")}</div>
-                </div>
-
-                <div class="client-list-cell">
-                  <div class="label">Email</div>
-                  <div class="value">${escapeHtml(client.email || "—")}</div>
-                </div>
-
-                <div class="client-list-cell">
-                  <div class="label">Последнее обращение</div>
-                  ${
-                    last
-                      ? `
-                        <div class="value">
-                          <span class="interaction-date">${formatDate(last.created_at)}</span>
-                          <div style="margin-top:3px;">${renderTopicTag(last.topic)}</div>
-                          <strong>${escapeHtml(last.result || "—")}</strong>
-                          ${lastLink}
-                        </div>
-                      `
-                      : '<div class="muted">Обращений пока нет.</div>'
-                  }
-                </div>
-
-                <div class="client-list-cell">
-                  <div class="label">Комментарий</div>
-                  <div class="value">${escapeHtml(client.comment || "—")}</div>
-                </div>
-
-                <div class="client-list-actions">
-                  <button class="button secondary small" onclick="setReminder('${client.id}')">🔔 Напоминание</button>
-                  <button class="button small" onclick="openClient('${client.id}')">Открыть клиента</button>
-                </div>
-              </article>
-            `;
-            })
-            .join("");
-
-          return;
-        }
-
-        cards.innerHTML = list
-          .map((client) => {
-            const last = getLastInteraction(client);
-            const count = (client.interactions || []).length;
-            const statusClass = getClientStatusClass(client);
-            const lastLink = getLastInteractionLink(client);
-
-            return `
-            <article class="client-card ${statusClass}">
-              <div class="client-card-main">
-                <div>
-                  <h2>${escapeHtml(client.name || "Без имени")}</h2>
-                  <div class="client-meta-row">${renderRating(count)}</div>
-                </div>
-
-                <div class="info"><div class="label">Телефон</div><div class="value">${escapeHtml(client.phone || "—")}</div></div>
-
-                <div class="info"><div class="label">Email</div><div class="value">${escapeHtml(client.email || "—")}</div></div>
-
-                ${
-                  last
-                    ? `
-                    <div class="info">
-                      <div class="label">Последнее обращение</div>
-                      <div class="value">
-                        <div class="interaction-date">${formatDate(last.created_at)}</div>
-                        <div style="margin-top:5px;">${renderTopicTag(last.topic)}</div>
-                        <div style="margin-top:5px;"><strong>${escapeHtml(last.result || "—")}</strong></div>
-                        ${lastLink}
-                      </div>
-                    </div>
-                    `
-                    : '<div class="muted">Обращений пока нет.</div>'
-                }
-
-              </div>
-
-              <div class="info" style="margin-top:12px;"><div class="label">Комментарий</div><div class="value">${escapeHtml(client.comment || "—")}</div></div>
-              ${renderReminder(client)}
-
-              <div class="client-card-actions">
-                <button class="button secondary small" onclick="setReminder('${client.id}')">🔔 Напоминание</button>
-                <button class="button" onclick="openClient('${client.id}')">Открыть клиента</button>
-              </div>
-            </article>
-          `;
-          })
-          .join("");
-      }
-
-      function getReminder(clientId) {
-        return reminders[clientId] || null;
-      }
-
-      function formatReminderDate(value) {
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return "—";
-
-        return date.toLocaleString("ru-RU", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      }
-
-      function setClientsView(view) {
-        clientsView = view === "list" ? "list" : "cards";
-        localStorage.setItem("clientsView", clientsView);
-
-        document
-          .getElementById("cardsViewButton")
-          ?.classList.toggle("active", clientsView === "cards");
-
-        document
-          .getElementById("listViewButton")
-          ?.classList.toggle("active", clientsView === "list");
-
-        renderClients(getFilteredClients());
-      }
-
-      function toggleStats() {
-        const panel = document.getElementById("statsPanel");
-        if (!panel) return;
-
-        const isHidden = panel.classList.contains("hidden");
-        panel.classList.toggle("hidden", !isHidden);
-
-        if (isHidden) renderStats();
-      }
-
-      function renderStats() {
-        const panel = document.getElementById("statsPanel");
-        if (!panel) return;
-
-        const totalClients = clients.length;
-        const totalInteractions = clients.reduce(
-          (sum, client) => sum + (client.interactions || []).length,
-          0,
-        );
-
-        const activeClients = clients.filter(
-          (client) => getClientStatusClass(client) === "status-work",
-        ).length;
-
-        const successfulClients = clients.filter(
-          (client) => getClientStatusClass(client) === "status-success",
-        ).length;
-
-        const failedClients = clients.filter(
-          (client) => getClientStatusClass(client) === "status-failed",
-        ).length;
-
-        panel.innerHTML = `
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="label">Клиентов</div>
-              <div class="stat-number">${totalClients}</div>
-            </div>
-            <div class="stat-card">
-              <div class="label">Всего обращений</div>
-              <div class="stat-number">${totalInteractions}</div>
-            </div>
-            <div class="stat-card">
-              <div class="label">В работе</div>
-              <div class="stat-number">${activeClients}</div>
-            </div>
-            <div class="stat-card">
-              <div class="label">Завершено успешно</div>
-              <div class="stat-number">${successfulClients}</div>
-            </div>
-          </div>
-          <div class="muted" style="margin-bottom:4px;">
-            По последнему обращению: ${activeClients} в работе · ${successfulClients} успешно · ${failedClients} неуспешно.
-          </div>
-        `;
-      }
-
-      async function setReminder(clientId) {
-        const current = getReminder(clientId);
-
-        const date = prompt(
-          "Дата и время напоминания (например, 28.11.2026 14:00):",
-          current ? formatReminderDate(current.date) : "",
-        );
-
-        if (date === null) return;
-
-        const parts = date.trim().split(" ");
-        if (parts.length < 2) {
-          alert("Укажите дату и время, например: 28.11.2026 14:00");
-          return;
-        }
-
-        const dateParts = parts[0].split(".");
-        if (dateParts.length !== 3) {
-          alert("Укажите дату в формате ДД.ММ.ГГГГ.");
-          return;
-        }
-
-        const [day, month, year] = dateParts;
-        const iso = `${year}-${month}-${day}T${parts[1]}`;
-        const parsed = new Date(iso);
-
-        if (Number.isNaN(parsed.getTime())) {
-          alert("Не удалось распознать дату и время.");
-          return;
-        }
-
-        const reminderText = prompt("Что нужно сделать?", current?.text || "");
-
-        if (reminderText === null) return;
-
-        const text = reminderText.trim();
-
-        if (!text) {
-          alert("Напишите, что нужно сделать.");
-          return;
-        }
-
-        const {
-          data: { user },
-          error: userError,
-        } = await supabaseClient.auth.getUser();
-
-        if (userError || !user) {
-          alert("Необходимо войти в систему.");
-          return;
-        }
-
-        const reminderData = {
-          client_id: clientId,
-          remind_at: parsed.toISOString(),
-          text,
-          completed: false,
-        };
-
-        let error = null;
-        let savedReminder = null;
-
-        if (current?.id) {
-          const result = await supabaseClient
-            .from("reminders")
-            .update(reminderData)
-            .eq("id", current.id)
-            .select("id, client_id, remind_at, text, completed, created_at")
-            .single();
-
-          error = result.error;
-          savedReminder = result.data;
-        } else {
-          const result = await supabaseClient
-            .from("reminders")
-            .insert({
-              owner_id: user.id,
-              ...reminderData,
-            })
-            .select("id, client_id, remind_at, text, completed, created_at")
-            .single();
-
-          error = result.error;
-          savedReminder = result.data;
-        }
-
-        if (error) {
-          console.error("Ошибка сохранения напоминания:", error);
-          alert("Не удалось сохранить напоминание.");
-          return;
-        }
-
-        reminders[clientId] = {
-          id: savedReminder.id,
-          date: savedReminder.remind_at,
-          text: savedReminder.text,
-          completed: savedReminder.completed,
-        };
-
-        renderClients(getFilteredClients());
-
-        if (
-          !document.getElementById("clientDetails").classList.contains("hidden")
-        ) {
-          openClient(clientId);
-        }
-      }
-
-      async function deleteReminder(clientId) {
-        const current = getReminder(clientId);
-        if (!current?.id) return;
-
-        if (!confirm("Удалить это напоминание?")) return;
-
-        const { error } = await supabaseClient
-          .from("reminders")
-          .delete()
-          .eq("id", current.id);
-
-        if (error) {
-          console.error("Ошибка удаления напоминания:", error);
-          alert("Не удалось удалить напоминание.");
-          return;
-        }
-
-        delete reminders[clientId];
-        renderClients(getFilteredClients());
-
-        if (
-          !document.getElementById("clientDetails").classList.contains("hidden")
-        ) {
-          openClient(clientId);
-        }
-      }
-
-      function getFilteredClients() {
-        const query = search.value.trim().toLowerCase();
-
-        const source = document.getElementById("sourceFilter").value;
-
-        const topic = document.getElementById("topicFilter").value;
-
-        const result = document.getElementById("resultFilter").value;
-
-        const reminderFilter = document.getElementById("reminderFilter").value;
-
-        return clients.filter((client) => {
-          const matchesSearch =
-            (client.name || "").toLowerCase().includes(query) ||
-            (client.phone || "").toLowerCase().includes(query) ||
-            (client.email || "").toLowerCase().includes(query);
-
-          const matchesSource =
-            !source ||
-            (client.interactions || []).some((i) => i.source === source);
-
-          const matchesTopic =
-            !topic ||
-            (client.interactions || []).some((i) => i.topic === topic);
-
-          const matchesResult =
-            !result ||
-            (client.interactions || []).some((i) => i.result === result);
-
-          const matchesReminder =
-            reminderFilter !== "with-reminder" ||
-            Boolean(getReminder(client.id));
-
-          return (
-            matchesSearch &&
-            matchesSource &&
-            matchesTopic &&
-            matchesResult &&
-            matchesReminder
-          );
-        });
-      }
-
-      function applyFilters() {
-        renderClients(getFilteredClients());
-      }
-
-      function resetFilters() {
-        search.value = "";
-
-        document.getElementById("sourceFilter").value = "";
-
-        document.getElementById("topicFilter").value = "";
-
-        document.getElementById("resultFilter").value = "";
-
-        document.getElementById("reminderFilter").value = "";
-
-        renderClients(clients);
-      }
-
-      search.addEventListener("input", applyFilters);
-
-      document
-        .getElementById("sourceFilter")
-        .addEventListener("change", applyFilters);
-
-      document
-        .getElementById("topicFilter")
-        .addEventListener("change", applyFilters);
-
-      document
-        .getElementById("resultFilter")
-        .addEventListener("change", applyFilters);
-
-      document
-        .getElementById("reminderFilter")
-        .addEventListener("change", applyFilters);
-
-      async function restoreSession() {
-        const { data, error } = await supabaseClient.auth.getSession();
-
-        if (error) {
-          console.error("Ошибка восстановления сессии:", error);
-          return;
-        }
-
-        if (!data.session) return;
-
-        document.getElementById("login").classList.add("hidden");
-        document.getElementById("app").classList.remove("hidden");
-
-        await loadSettingsData();
-        await loadReminders();
-        await loadClients();
-      }
-
-      const loginButton = document.getElementById("loginButton");
-
-      const loginError = document.getElementById("loginError");
-
-      loginButton.addEventListener("click", async function () {
-        const email = document.getElementById("email").value.trim();
-
-        const password = document.getElementById("password").value;
-
-        loginError.textContent = "";
-
-        const { error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password,
-        });
-
-        if (error) {
-          loginError.textContent = error.message;
-          return;
-        }
-
-        document.getElementById("login").classList.add("hidden");
-
-        document.getElementById("app").classList.remove("hidden");
-
-        await loadSettingsData();
-
-        await loadReminders();
-        await loadClients();
-      });
-
-      async function openClient(clientId) {
-        document.getElementById("clientsPage").classList.add("hidden");
-
-        document.getElementById("settings").classList.add("hidden");
-
-        const clientDetails = document.getElementById("clientDetails");
-
-        clientDetails.classList.remove("hidden");
-
-        clientDetails.innerHTML =
-          '<div class="detail-card">Загружаем информацию о клиенте...</div>';
-
-        const { data: client, error } = await supabaseClient
-
-          .from("clients")
-
-          .select(
-            `*, interactions (id, source, topic, result, comment, created_at), contact_links (id, service, url, interaction_id)`,
-          )
-
-          .eq("id", clientId)
-
-          .single();
-
-        if (error) {
-          console.error("Ошибка загрузки клиента:", error);
-
-          clientDetails.innerHTML =
-            '<div class="empty">Не удалось загрузить клиента.</div>';
-
-          return;
-        }
-
-        const interactions = sortInteractions(client.interactions || []);
-
-        const count = interactions.length;
-
-        clientDetails.innerHTML = `
-
-          <div class="detail-card">
-
-            <button class="button secondary back-button" onclick="showClientsList()">← Назад к клиентам</button>
-
-            <div class="detail-header">
-
-              <div>
-
-                <h2>${escapeHtml(client.name || "Без имени")}</h2>
-
-                <p>Карточка клиента</p>
-
-                <div class="client-meta-row" style="margin-top:10px;">${renderRating(count)}</div>
-
-              </div>
-
-              <div class="detail-actions">
-
-                <button class="button secondary" onclick="copyClientText('${client.id}')">📋 Скопировать</button>
-
-                <button class="button secondary" onclick="setReminder('${client.id}')">🔔 Напоминание</button>
-
-                <button class="button secondary" onclick="showEditClientForm()">✏️ Редактировать</button>
-
-                <button class="button danger" onclick="deleteClient('${client.id}')">🗑 Удалить</button>
-
-              </div>
-
-            </div>
-
-            <div id="copyStatus" class="copy-status hidden"></div>
-
-
-
-            <div id="editClientForm" class="panel hidden" style="margin:0 0 20px;">
-
-              <div class="panel-head"><div><h3>Редактирование клиента</h3></div></div>
-
-              <input type="hidden" id="editClientId" value="${client.id}" />
-
-              <div class="form-grid">
-
-                <div class="field"><label for="editClientName">Имя</label><input id="editClientName" value="${escapeAttr(client.name || "")}" /></div>
-
-                <div class="field"><label for="editClientPhone">Телефон</label><input id="editClientPhone" value="${escapeAttr(client.phone || "")}" /></div>
-
-                <div class="field"><label for="editClientEmail">Email</label><input id="editClientEmail" value="${escapeAttr(client.email || "")}" /></div>
-
-                <div class="field full-width"><label for="editClientComment">Комментарий</label><textarea id="editClientComment">${escapeHtml(client.comment || "")}</textarea></div>
-
-              </div>
-
-              <div class="form-actions"><button class="button" onclick="saveClientChanges()">Сохранить изменения</button></div>
-
-            </div>
-
-
-
-            <div class="form-grid">
-
-              <div class="info"><div class="label">Телефон</div><div class="value">${escapeHtml(client.phone || "—")}</div></div>
-
-              <div class="info"><div class="label">Email</div><div class="value">${escapeHtml(client.email || "—")}</div></div>
-
-              <div class="info full-width"><div class="label">Комментарий</div><div class="value">${escapeHtml(client.comment || "—")}</div></div>
-
-            </div>
-
-
-
-            ${
-              getReminder(client.id)
-                ? `<div class="reminder-box ${new Date(getReminder(client.id).date) < new Date() ? "reminder-overdue" : ""}">
-                    <strong>🔔 Напоминание</strong>
-                    <div style="margin-top:5px;">${escapeHtml(formatReminderDate(getReminder(client.id).date))}</div>
-                    <div style="margin-top:5px;">${escapeHtml(getReminder(client.id).text || "Без описания")}</div>
-                    <div class="form-actions" style="margin-top:8px;">
-                      <button class="button secondary small" onclick="setReminder('${client.id}')">Изменить</button>
-                      <button class="button danger small" onclick="deleteReminder('${client.id}'); openClient('${client.id}')">Удалить</button>
-                    </div>
-                  </div>`
-                : ""
-            }
-
-            <div class="subsection">
-
-              <div class="panel-head">
-
-                <div><h3>Обращения</h3><p>История взаимодействий с клиентом.</p></div>
-
-                <button class="button" onclick="showAddInteractionForm()">+ Добавить обращение</button>
-
-              </div>
-
-
-
-              <div id="addInteractionForm" class="panel hidden" style="margin:0;">
-
-                <div class="form-grid">
-
-                  <div class="field"><label for="interactionSource">Источник</label><select id="interactionSource"></select></div>
-
-                  <div class="field"><label for="interactionTopic">Тема</label><select id="interactionTopic"></select></div>
-
-                  <div class="field"><label for="interactionResult">Результат</label><select id="interactionResult"></select></div>
-
-                  <div class="field"><label for="interactionUrl">Ссылка на переписку</label><input id="interactionUrl" type="url" placeholder="https://t.me/..." /></div>
-
-                  <div class="field full-width"><label for="interactionComment">Комментарий</label><textarea id="interactionComment" placeholder="Что обсуждали, что договорились сделать и т.д."></textarea></div>
-
-                </div>
-
-                <div class="form-actions">
-
-                  <button class="button" onclick="addInteraction('${client.id}')">Сохранить обращение</button>
-
-                  <button class="button secondary" onclick="hideAddInteractionForm()">Отмена</button>
-
-                </div>
-
-              </div>
-
-
-
-              ${
-                interactions.length
-                  ? interactions
-                      .map(
-                        (interaction, index) => `
-
-                <div class="interaction">
-
-                  <div class="interaction-head">
-
-                    <div>
-
-                      <div class="interaction-title">Обращение ${index + 1}</div>
-
-                      <div class="interaction-date" style="margin-top:5px;">${formatDate(interaction.created_at)}</div>
-
-                    </div>
-
-                    <span class="badge">${escapeHtml(interaction.result || "Без результата")}</span>
-
-                  </div>
-
-                  <div class="form-grid">
-
-                    <div class="info"><div class="label">Источник</div><div class="value">${escapeHtml(interaction.source || "—")}</div></div>
-
-                    <div class="info"><div class="label">Тема</div><div class="topic-tag-wrap">${renderTopicTag(interaction.topic)}</div></div>
-
-                    <div class="info full-width"><div class="label">Комментарий</div><div class="value">${escapeHtml(interaction.comment || "—")}</div></div>
-
-                  </div>
-
-                  <div id="editInteraction-${interaction.id}" class="interaction-edit hidden">
-
-                    <div class="form-grid">
-
-                      <div class="field"><label>Источник</label><select id="editSource-${interaction.id}">${(settingsData.sources || []).map((item) => `<option value="${escapeAttr(item.name)}" ${item.name === interaction.source ? "selected" : ""}>${escapeHtml(item.name)}</option>`).join("")}</select></div>
-
-                      <div class="field"><label>Тема</label><select id="editTopic-${interaction.id}">${(settingsData.topics || []).map((item) => `<option value="${escapeAttr(item.name)}" ${item.name === interaction.topic ? "selected" : ""}>${escapeHtml(item.name)}</option>`).join("")}</select></div>
-
-                      <div class="field"><label>Результат</label><select id="editResult-${interaction.id}">${(settingsData.results || []).map((item) => `<option value="${escapeAttr(item.name)}" ${item.name === interaction.result ? "selected" : ""}>${escapeHtml(item.name)}</option>`).join("")}</select></div>
-
-                      <div class="field"><label>Ссылка на переписку</label><input id="editUrl-${interaction.id}" value="${escapeAttr((client.contact_links || []).find((link) => link.interaction_id === interaction.id)?.url || "")}" placeholder="https://t.me/..." /></div>
-
-                      <div class="field full-width"><label>Комментарий</label><textarea id="editComment-${interaction.id}">${escapeHtml(interaction.comment || "")}</textarea></div>
-
-                    </div>
-
-                    <div class="form-actions">
-                      <button class="button small" onclick="saveInteractionChanges('${interaction.id}', '${client.id}')">Сохранить изменения</button>
-                      <button class="button secondary small" onclick="toggleEditInteraction('${interaction.id}')">Отмена</button>
-                    </div>
-
-                  </div>
-
-                  <div class="form-actions">
-
-                    <button class="button secondary small" onclick="toggleEditInteraction('${interaction.id}')">✏️ Редактировать</button>
-
-                    ${(client.contact_links || [])
-                      .filter((link) => link.interaction_id === interaction.id)
-                      .map((link) => {
-                        const safeUrl = normalizeUrl(link.url);
-
-                        if (!safeUrl) return "";
-
-                        return `<a class="button secondary small" href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer">Открыть ${escapeHtml(link.service || "переписку")}</a>`;
-                      })
-                      .join("")}
-
-                    <button class="button danger small" onclick="deleteInteraction('${interaction.id}', '${client.id}')">🗑 Удалить обращение</button>
-
-                  </div>
-
-                </div>
-
-              `,
-                      )
-                      .join("")
-                  : '<div class="empty">Обращений пока нет.</div>'
-              }
-
-            </div>
-
-          </div>`;
-
-        populateInteractionSelects();
-      }
-
-      function showAddInteractionForm() {
-        document
-          .getElementById("addInteractionForm")
-          .classList.remove("hidden");
-
-        populateInteractionSelects();
-      }
-
-      function hideAddInteractionForm() {
-        const form = document.getElementById("addInteractionForm");
-
-        if (form) form.classList.add("hidden");
-      }
-
-      function showEditClientForm() {
-        document.getElementById("editClientForm").classList.remove("hidden");
-      }
-
-      async function addInteraction(clientId) {
-        const source = document
-          .getElementById("interactionSource")
-          .value.trim();
-
-        const topic = document.getElementById("interactionTopic").value.trim();
-
-        const result = document
-          .getElementById("interactionResult")
-          .value.trim();
-
-        const comment = document
-          .getElementById("interactionComment")
-          .value.trim();
-
-        const rawUrl = document.getElementById("interactionUrl").value.trim();
-
-        if (!source || !topic || !result) {
-          alert("Заполни источник, тему и результат.");
-          return;
-        }
-
-        let url = "";
-
-        if (rawUrl) {
-          url = normalizeUrl(rawUrl);
-
-          if (!url) {
-            alert("Проверь ссылку на переписку. Например: https://t.me/...");
-            return;
-          }
-        }
-
-        const { data: interaction, error } = await supabaseClient
-          .from("interactions")
-          .insert({
-            client_id: clientId,
-            source,
-            topic,
-            result,
-            comment,
-          })
-          .select()
-          .single();
-
-        if (error) {
-          console.error("Ошибка добавления обращения:", error);
-          alert("Не удалось добавить обращение.");
-          return;
-        }
-
-        if (url) {
-          const { error: linkError } = await supabaseClient
-            .from("contact_links")
-            .insert({
-              client_id: clientId,
-              interaction_id: interaction.id,
-              service: source,
-              url,
-            });
-
-          if (linkError) {
-            console.error("Ошибка добавления ссылки:", linkError);
-
-            alert("Обращение добавлено, но ссылку сохранить не удалось.");
-          }
-        }
-
-        await loadClients();
-
-        await openClient(clientId);
-      }
-
-      function findDuplicateClient(candidate, excludeId = "") {
-        const name = normalizeText(candidate.name);
-
-        const phone = normalizePhone(candidate.phone);
-
-        const email = normalizeText(candidate.email);
-
-        return clients.find((client) => {
-          if (excludeId && client.id === excludeId) return false;
-
-          const sameName = Boolean(name && normalizeText(client.name) === name);
-
-          const existingPhone = normalizePhone(client.phone);
-
-          const samePhone = Boolean(
-            phone && existingPhone && existingPhone === phone,
-          );
-
-          const sameEmail = Boolean(
-            email && normalizeText(client.email) === email,
-          );
-
-          return sameName || samePhone || sameEmail;
-        });
-      }
-
-      function getDuplicateMessage(duplicate) {
-        return `Похоже, клиент «${duplicate.name || "Без имени"}» уже есть в базе. Совпало имя, телефон или email.`;
-      }
-
-      async function saveClientChanges() {
-        const clientId = document.getElementById("editClientId").value;
-
-        const name = document.getElementById("editClientName").value.trim();
-
-        const phone = document.getElementById("editClientPhone").value.trim();
-
-        const email = document.getElementById("editClientEmail").value.trim();
-
-        const comment = document
-          .getElementById("editClientComment")
-          .value.trim();
-
-        if (!name) {
-          alert("Имя клиента не может быть пустым.");
-          return;
-        }
-
-        const duplicate = findDuplicateClient({ name, phone, email }, clientId);
-
-        if (duplicate) {
-          alert(getDuplicateMessage(duplicate));
-          return;
-        }
-
-        const { error } = await supabaseClient
-          .from("clients")
-          .update({ name, phone, email, comment })
-          .eq("id", clientId);
-
-        if (error) {
-          console.error("Ошибка изменения клиента:", error);
-          alert("Не удалось сохранить изменения.");
-          return;
-        }
-
-        await loadClients();
-
-        await openClient(clientId);
-      }
-
-      function showAddClientForm() {
-        document.getElementById("addClientForm").classList.remove("hidden");
-      }
-
-      function hideAddClientForm() {
-        document.getElementById("addClientForm").classList.add("hidden");
-      }
-
-      async function addClient() {
-        const name = document.getElementById("newClientName").value.trim();
-
-        const phone = document.getElementById("newClientPhone").value.trim();
-
-        const email = document.getElementById("newClientEmail").value.trim();
-
-        const comment = document
-          .getElementById("newClientComment")
-          .value.trim();
-
-        if (!name) {
-          alert("Имя клиента не может быть пустым.");
-          return;
-        }
-
-        const {
-          data: { user },
-        } = await supabaseClient.auth.getUser();
-
-        if (!user) {
-          alert("Необходимо войти в систему.");
-          return;
-        }
-
-        const duplicate = findDuplicateClient({ name, phone, email });
-
-        if (duplicate) {
-          const shouldOpen = confirm(
-            getDuplicateMessage(duplicate) +
-              "\n\nОткрыть существующего клиента?",
-          );
-
-          if (shouldOpen) await openClient(duplicate.id);
-
-          return;
-        }
-
-        const { error } = await supabaseClient
-          .from("clients")
-          .insert({ owner_id: user.id, name, phone, email, comment });
-
-        if (error) {
-          console.error("Ошибка добавления клиента:", error);
-          alert("Не удалось добавить клиента.");
-          return;
-        }
-
-        [
-          "newClientName",
-          "newClientPhone",
-          "newClientEmail",
-          "newClientComment",
-        ].forEach((id) => {
-          document.getElementById(id).value = "";
-        });
-
-        hideAddClientForm();
-
-        await loadClients();
-      }
-
-      async function deleteClient(clientId) {
-        if (!confirm("Удалить этого клиента и всю историю его обращений?"))
-          return;
-
-        const { error } = await supabaseClient
-          .from("clients")
-          .delete()
-          .eq("id", clientId);
-
-        if (error) {
-          console.error("Ошибка удаления клиента:", error);
-          alert("Не удалось удалить клиента.");
-          return;
-        }
-
-        await loadClients();
-
-        showClientsList();
-      }
-
-      function toggleEditInteraction(interactionId) {
-        const form = document.getElementById(
-          `editInteraction-${interactionId}`,
-        );
-        if (!form) return;
-        form.classList.toggle("hidden");
-      }
-
-      async function saveInteractionChanges(interactionId, clientId) {
-        const source = document
-          .getElementById(`editSource-${interactionId}`)
-          .value.trim();
-        const topic = document
-          .getElementById(`editTopic-${interactionId}`)
-          .value.trim();
-        const result = document
-          .getElementById(`editResult-${interactionId}`)
-          .value.trim();
-        const comment = document
-          .getElementById(`editComment-${interactionId}`)
-          .value.trim();
-        const rawUrl = document
-          .getElementById(`editUrl-${interactionId}`)
-          .value.trim();
-
-        if (!source || !topic || !result) {
-          alert("Заполни источник, тему и результат.");
-          return;
-        }
-
-        let url = "";
-        if (rawUrl) {
-          url = normalizeUrl(rawUrl);
-          if (!url) {
-            alert("Проверь ссылку на переписку. Например: https://t.me/...");
-            return;
-          }
-        }
-
-        const { error } = await supabaseClient
-          .from("interactions")
-          .update({ source, topic, result, comment })
-          .eq("id", interactionId);
-
-        if (error) {
-          console.error("Ошибка изменения обращения:", error);
-          alert("Не удалось сохранить изменения обращения.");
-          return;
-        }
-
-        const links = (
-          clients.find((item) => item.id === clientId)?.contact_links || []
-        ).filter((link) => link.interaction_id === interactionId);
-
-        if (links.length) {
-          const linkId = links[0].id;
-
-          if (url) {
-            const { error: linkError } = await supabaseClient
-              .from("contact_links")
-              .update({ service: source, url })
-              .eq("id", linkId);
-
-            if (linkError) {
-              console.error("Ошибка изменения ссылки:", linkError);
-              alert("Обращение изменено, но ссылку сохранить не удалось.");
-              return;
-            }
-          } else {
-            const { error: linkError } = await supabaseClient
-              .from("contact_links")
-              .delete()
-              .eq("id", linkId);
-
-            if (linkError) {
-              console.error("Ошибка удаления ссылки:", linkError);
-              alert("Обращение изменено, но старую ссылку удалить не удалось.");
-              return;
-            }
-          }
-        } else if (url) {
-          const { error: linkError } = await supabaseClient
-            .from("contact_links")
-            .insert({
-              client_id: clientId,
-              interaction_id: interactionId,
-              service: source,
-              url,
-            });
-
-          if (linkError) {
-            console.error("Ошибка добавления ссылки:", linkError);
-            alert("Обращение изменено, но новую ссылку сохранить не удалось.");
-            return;
-          }
-        }
-
-        await loadClients();
-        await openClient(clientId);
-      }
-
-      async function deleteInteraction(interactionId, clientId) {
-        if (!confirm("Удалить это обращение?")) return;
-
-        const { error } = await supabaseClient
-          .from("interactions")
-          .delete()
-          .eq("id", interactionId);
-
-        if (error) {
-          console.error("Ошибка удаления обращения:", error);
-          alert("Не удалось удалить обращение.");
-          return;
-        }
-
-        await loadClients();
-
-        await openClient(clientId);
-      }
-
-      function showClientsList() {
-        document.getElementById("settings").classList.add("hidden");
-
-        document.getElementById("clientDetails").classList.add("hidden");
-
-        document.getElementById("clientsPage").classList.remove("hidden");
-
-        renderClients(getFilteredClients());
-      }
-
-      async function showSettings() {
-        document.getElementById("clientsPage").classList.add("hidden");
-
-        document.getElementById("clientDetails").classList.add("hidden");
-
-        document.getElementById("settings").classList.remove("hidden");
-
-        await loadSettingsData();
-
-        showSettingsTab("sources");
-      }
-
-      function showSettingsTab(tab) {
-        const tabs = {
-          sources: ["settingsSources", "settingsTabSources"],
-
-          topics: ["settingsTopics", "settingsTabTopics"],
-
-          results: ["settingsResults", "settingsTabResults"],
-        };
-
-        Object.entries(tabs).forEach(([key, [containerId, buttonId]]) => {
-          document
-            .getElementById(containerId)
-            .classList.toggle("hidden", key !== tab);
-
-          document
-            .getElementById(buttonId)
-            .classList.toggle("active", key === tab);
-        });
-      }
-
-      async function loadSettingsData() {
-        const [sources, topics, results] = await Promise.all([
-          loadSettingTable("sources"),
-          loadSettingTable("topics"),
-          loadSettingTable("results"),
-        ]);
-
-        settingsData.sources = sources;
-
-        settingsData.topics = topics;
-
-        settingsData.results = results;
-
-        renderSettings("sources");
-
-        renderSettings("topics");
-
-        renderSettings("results");
-
-        populateFilterSelects();
-      }
-
-      async function loadSettingTable(tableName) {
-        const { data, error } = await supabaseClient
-          .from(tableName)
-          .select("*")
-          .order("created_at", { ascending: true });
-
-        if (error) {
-          console.error(`Ошибка загрузки ${tableName}:`, error);
-          return [];
-        }
-
-        return data || [];
-      }
-
-      function renderSettings(type) {
-        const config = {
-          sources: {
-            container: "settingsSources",
-            title: "Источники обращения",
-            description:
-              "Откуда пришёл клиент: Telegram, WhatsApp, сайт и т.д.",
-            inputId: "newSourceName",
-            placeholder: "Например, Telegram",
-          },
-
-          topics: {
-            container: "settingsTopics",
-            title: "Темы обращения",
-            description:
-              "О чём обращается клиент. Для каждой темы можно выбрать свой цвет.",
-            inputId: "newTopicName",
-            placeholder: "Например, Продажа тарифа",
-          },
-
-          results: {
-            container: "settingsResults",
-            title: "Результаты обращения",
-            description: "Чем закончилось обращение.",
-            inputId: "newResultName",
-            placeholder: "Например, В работе",
-          },
-        };
-
-        const c = config[type];
-
-        const items = settingsData[type] || [];
-
-        document.getElementById(c.container).innerHTML = `
-
-          <div class="panel-head"><div><h3>${c.title}</h3><p>${c.description}</p></div></div>
-
-          <div class="form-actions" style="margin-bottom:16px;">
-
-            <input id="${c.inputId}" placeholder="${c.placeholder}" style="flex:1;min-width:220px;" />
-
-            <button class="button" onclick="addSetting('${type}')">+ Добавить</button>
-
-          </div>
-
-          <div class="setting-list">
-
-            ${
-              items.length
-                ? items
-                    .map(
-                      (item) => `
-
-              <div class="setting-item">
-
-                ${
-                  type === "topics"
-                    ? `
-
-                  <div class="setting-topic">
-
-                    <input class="topic-color-input" type="color" value="${escapeAttr(item.color && item.color.toLowerCase() !== "#dbeafe" ? item.color : getAutoTopicColor(item.name))}" title="Цвет темы" onchange="changeTopicColor('${item.id}', this.value)" />
-
-                    ${renderTopicTag(item.name, getTopicColor(item.name))}
-
-                  </div>
-
-                `
-                    : `<div class="setting-name">${escapeHtml(item.name)}</div>`
-                }
-
-                <div class="setting-actions">
-
-                  <button class="button secondary small" onclick="editSetting('${type}', '${item.id}')">Изменить</button>
-
-                  <button class="button danger small" onclick="deleteSetting('${type}', '${item.id}')">Удалить</button>
-
-                </div>
-
-              </div>
-
-            `,
-                    )
-                    .join("")
-                : '<div class="empty">Пока ничего нет. Добавьте первый вариант.</div>'
-            }
-
-          </div>`;
-      }
-
-      async function addSetting(type) {
-        const inputIds = {
-          sources: "newSourceName",
-          topics: "newTopicName",
-          results: "newResultName",
-        };
-
-        const name = document.getElementById(inputIds[type]).value.trim();
-
-        if (!name) {
-          alert("Введите название.");
-          return;
-        }
-
-        const {
-          data: { user },
-        } = await supabaseClient.auth.getUser();
-
-        if (!user) {
-          alert("Необходимо войти в систему.");
-          return;
-        }
-
-        const duplicate = (settingsData[type] || []).find(
-          (item) => normalizeText(item.name) === normalizeText(name),
-        );
-
-        if (duplicate) {
-          alert(`«${name}» уже есть в этом списке.`);
-          return;
-        }
-
-        const insertData = { owner_id: user.id, name };
-
-        if (type === "topics") {
-          insertData.color =
-            TOPIC_COLORS[
-              (settingsData.topics || []).length % TOPIC_COLORS.length
-            ];
-        }
-
-        const { error } = await supabaseClient.from(type).insert(insertData);
-
-        if (error) {
-          console.error(`Ошибка добавления ${type}:`, error);
-          alert("Не удалось сохранить.");
-          return;
-        }
-
-        await loadSettingsData();
-      }
-
-      async function editSetting(type, id) {
-        const current = (settingsData[type] || []).find(
-          (item) => item.id === id,
-        );
-
-        if (!current) return;
-
-        const name = prompt("Новое название:", current.name);
-
-        if (name === null) return;
-
-        const cleanName = name.trim();
-
-        if (!cleanName) {
-          alert("Название не может быть пустым.");
-          return;
-        }
-
-        const duplicate = (settingsData[type] || []).find(
-          (item) =>
-            item.id !== id &&
-            normalizeText(item.name) === normalizeText(cleanName),
-        );
-
-        if (duplicate) {
-          alert(`«${cleanName}» уже есть в этом списке.`);
-          return;
-        }
-
-        const { error } = await supabaseClient
-          .from(type)
-          .update({ name: cleanName })
-          .eq("id", id);
-
-        if (error) {
-          console.error(`Ошибка изменения ${type}:`, error);
-          alert("Не удалось изменить.");
-          return;
-        }
-
-        await loadSettingsData();
-      }
-
-      async function changeTopicColor(id, color) {
-        const { error } = await supabaseClient
-          .from("topics")
-          .update({ color })
-          .eq("id", id);
-
-        if (error) {
-          console.error("Ошибка изменения цвета темы:", error);
-
-          alert(
-            "Не удалось сохранить цвет темы. Сначала добавьте поле color в таблицу topics.",
-          );
-
-          await loadSettingsData();
-
-          return;
-        }
-
-        await loadSettingsData();
-      }
-
-      async function deleteSetting(type, id) {
-        const current = (settingsData[type] || []).find(
-          (item) => item.id === id,
-        );
-
-        if (!current) return;
-
-        if (!confirm(`Удалить «${current.name}»?`)) return;
-
-        const { error } = await supabaseClient.from(type).delete().eq("id", id);
-
-        if (error) {
-          console.error(`Ошибка удаления ${type}:`, error);
-          alert("Не удалось удалить.");
-          return;
-        }
-
-        await loadSettingsData();
-      }
-
-      function populateFilterSelects() {
-        fillSelect(
-          document.getElementById("sourceFilter"),
-          settingsData.sources,
-          "Все источники",
-        );
-
-        fillSelect(
-          document.getElementById("topicFilter"),
-          settingsData.topics,
-          "Все темы",
-        );
-
-        fillSelect(
-          document.getElementById("resultFilter"),
-          settingsData.results,
-          "Все результаты",
-        );
-      }
-
-      function populateInteractionSelects() {
-        const source = document.getElementById("interactionSource");
-
-        const topic = document.getElementById("interactionTopic");
-
-        const result = document.getElementById("interactionResult");
-
-        if (!source || !topic || !result) return;
-
-        fillSelect(source, settingsData.sources, "Выберите источник");
-
-        fillSelect(topic, settingsData.topics, "Выберите тему");
-
-        fillSelect(result, settingsData.results, "Выберите результат");
-      }
-
-      function fillSelect(select, items, placeholder) {
-        if (!select) return;
-
-        select.innerHTML = "";
-
-        const first = document.createElement("option");
-
-        first.value = "";
-
-        first.textContent = placeholder;
-
-        select.appendChild(first);
-
-        (items || []).forEach((item) => {
-          const option = document.createElement("option");
-
-          option.value = item.name;
-
-          option.textContent = item.name;
-
-          select.appendChild(option);
-        });
-      }
-
-      function normalizeUrl(value) {
-        let url = String(value || "").trim();
-
-        if (!url) return "";
-
-        url = url.replace(/\s+/g, "");
-
-        url = url.replace(/^https?:\/\//i, (match) => match.toLowerCase());
-
-        url = url.replace(
-          /^https?:\/([^/])/i,
-          (match, first) =>
-            (match.toLowerCase().startsWith("https") ? "https://" : "http://") +
-            first,
-        );
-
-        if (/^(t\.me|wa\.me|www\.)/i.test(url)) url = "https://" + url;
-
-        if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-
-        try {
-          const parsed = new URL(url);
-
-          if (!/^https?:$/.test(parsed.protocol)) return "";
-
-          return parsed.href;
-        } catch {
-          return "";
-        }
-      }
-
-      async function copyClientText(clientId) {
-        const client = clients.find((item) => item.id === clientId);
-
-        if (!client) return;
-
-        const interactions = sortInteractions(client.interactions || []);
-
-        const last = interactions[0];
-
-        const text = [
-          `Имя: ${client.name || "—"}`,
-
-          `Контакты: ${client.phone || client.email || "—"}`,
-
-          `Телефон: ${client.phone || "—"}`,
-
-          `Email: ${client.email || "—"}`,
-
-          `Количество обращений: ${interactions.length}`,
-
-          `Последнее обращение: ${last ? formatDate(last.created_at) : "—"}`,
-
-          `Источник: ${last?.source || "—"}`,
-
-          `Тема: ${last?.topic || "—"}`,
-
-          `Результат: ${last?.result || "—"}`,
-
-          `Комментарий: ${client.comment || "—"}`,
-        ].join("; ");
-
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          const textarea = document.createElement("textarea");
-
-          textarea.value = text;
-
-          textarea.style.position = "fixed";
-
-          textarea.style.opacity = "0";
-
-          document.body.appendChild(textarea);
-
-          textarea.focus();
-          textarea.select();
-
-          document.execCommand("copy");
-
-          textarea.remove();
-        }
-
-        const status = document.getElementById("copyStatus");
-
-        if (status) {
-          status.textContent = "Данные клиента скопированы в буфер обмена.";
-
-          status.classList.remove("hidden");
-
-          setTimeout(() => status.classList.add("hidden"), 2500);
-        }
-      }
-
-      function csvEscape(value) {
-        const text = String(value ?? "");
-
-        return `"${text.replaceAll('"', '""')}"`;
-      }
-
-      function downloadClientsCsv() {
-        const list = getFilteredClients();
-
-        if (!list.length) {
-          alert("Нет клиентов для скачивания по текущим условиям.");
-          return;
-        }
-
-        const headers = [
-          "Имя",
-          "Телефон",
-          "Email",
-          "Количество обращений",
-          "Дата последнего обращения",
-          "Последний источник",
-          "Последняя тема",
-          "Последний результат",
-          "Комментарий",
-        ];
-
-        const rows = list.map((client) => {
-          const last = getLastInteraction(client);
-
-          return [
-            client.name || "",
-            client.phone || "",
-            client.email || "",
-            (client.interactions || []).length,
-            last ? formatDate(last.created_at) : "",
-            last?.source || "",
-            last?.topic || "",
-            last?.result || "",
-            client.comment || "",
-          ];
-        });
-
-        const csv = [headers, ...rows]
-          .map((row) => row.map(csvEscape).join(";"))
-          .join("\r\n");
-
-        const blob = new Blob(["\ufeff" + csv], {
-          type: "text/csv;charset=utf-8;",
-        });
-
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-
-        link.href = url;
-
-        link.download = `clients-${new Date().toISOString().slice(0, 10)}.csv`;
-
-        document.body.appendChild(link);
-
-        link.click();
-
-        link.remove();
-
-        URL.revokeObjectURL(url);
-      }
-
-      function escapeHtml(value) {
-        return String(value)
+      function esc(value) {
+        return String(value ?? "")
           .replaceAll("&", "&amp;")
           .replaceAll("<", "&lt;")
           .replaceAll(">", "&gt;")
@@ -3161,25 +1072,3132 @@
           .replaceAll("'", "&#039;");
       }
 
-      function escapeAttr(value) {
-        return escapeHtml(value);
-      }
+      /* ========================================================
+         АВТОРИЗАЦИЯ
+      ======================================================== */
 
-      async function logout() {
-        const { error } = await supabaseClient.auth.signOut();
+      async function login() {
+        const email = document.getElementById("loginEmail").value.trim();
 
-        if (error) {
-          console.error("Ошибка выхода:", error);
-          alert("Не удалось выйти.");
+        const password = document.getElementById("loginPassword").value;
+
+        const errorBox = document.getElementById("loginError");
+
+        errorBox.textContent = "";
+
+        if (!email || !password) {
+          errorBox.textContent = "Введите email и пароль.";
           return;
         }
 
-        document.getElementById("app").classList.add("hidden");
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password,
+        });
 
-        document.getElementById("login").classList.remove("hidden");
+        if (error) {
+          errorBox.textContent = error.message;
+          return;
+        }
+
+        showApp();
       }
 
-      restoreSession();
+      async function checkSession() {
+        const { data } = await supabaseClient.auth.getSession();
+
+        if (data.session) {
+          showApp();
+        }
+      }
+
+      async function showApp() {
+        document.getElementById("loginScreen").style.display = "none";
+
+        document.getElementById("app").style.display = "block";
+
+        await loadWelcome();
+
+        await loadMenuItems();
+
+        await loadBroadcasts();
+
+        await loadRecipientCount();
+
+        await loadDashboardSubscriberCount();
+      }
+
+      async function logout() {
+        await supabaseClient.auth.signOut();
+
+        location.reload();
+      }
+
+      /* ========================================================
+         НАВИГАЦИЯ
+      ======================================================== */
+
+      function showSection(id, button) {
+        document.querySelectorAll(".section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        document.querySelectorAll(".menu-button").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        const section = document.getElementById(id);
+
+        if (section) {
+          section.classList.add("active");
+        }
+
+        if (button) {
+          button.classList.add("active");
+        }
+
+        if (id === "broadcast") {
+          loadBroadcasts();
+          loadRecipientCount();
+        }
+      }
+
+      /* ========================================================
+         ПРИВЕТСТВИЕ
+      ======================================================== */
+
+      async function loadWelcome() {
+        const { data, error } = await supabaseClient
+          .from("bot_settings")
+          .select("*");
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        const welcome = (data || []).find(
+          (item) => item.key === "welcome_text",
+        );
+
+        document.getElementById("welcomeText").value =
+          welcome?.value || welcome?.setting_value || "";
+      }
+
+      async function saveWelcome() {
+        const status = document.getElementById("welcomeStatus");
+
+        status.textContent = "Сохраняем...";
+
+        const value = document.getElementById("welcomeText").value;
+
+        const { error } = await supabaseClient.from("bot_settings").upsert(
+          {
+            key: "welcome_text",
+            value,
+            type: "text",
+            sort_order: 0,
+            is_active: true,
+          },
+          {
+            onConflict: "key",
+          },
+        );
+
+        if (error) {
+          status.textContent = "Ошибка сохранения: " + error.message;
+          return;
+        }
+
+        status.textContent = "Приветствие сохранено ✓";
+
+        setTimeout(() => {
+          status.textContent = "";
+        }, 3000);
+      }
+
+      /* ========================================================
+         МЕНЮ БОТА
+      ======================================================== */
+
+      async function loadMenuItems() {
+        const { data, error } = await supabaseClient
+          .from("bot_menu_items")
+          .select("*")
+          .order("sort_order", {
+            ascending: true,
+          });
+
+        if (error) {
+          console.error(error);
+
+          document.getElementById("menuManagerList").innerHTML =
+            `<div class="error">
+              Ошибка загрузки меню:
+              ${esc(error.message)}
+            </div>`;
+
+          return;
+        }
+
+        menuItems = data || [];
+
+        renderMenuManager();
+
+        renderDynamicSidebar();
+
+        await renderDynamicSections();
+      }
+
+      function renderMenuManager() {
+        const box = document.getElementById("menuManagerList");
+
+        if (!menuItems.length) {
+          box.innerHTML = `<div class="muted">
+            Пунктов меню пока нет.
+          </div>`;
+
+          return;
+        }
+
+        box.innerHTML = menuItems
+          .map((item, index) => {
+            return `
+              <div
+                class="menu-item"
+                data-menu-id="${esc(item.id)}"
+              >
+
+                <div class="menu-item-grid">
+
+                  <div class="menu-item-title">
+
+                    <div class="menu-drag">
+                      ☰
+                    </div>
+
+                    <div>
+
+                      <input
+                        id="menu-title-${esc(item.id)}"
+                        value="${esc(item.title)}"
+                        placeholder="Название кнопки"
+                      >
+
+                      <div class="menu-section-key">
+                        Раздел:
+                        <strong>
+                          ${esc(item.section_key)}
+                        </strong>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <input
+                    id="menu-order-${esc(item.id)}"
+                    type="number"
+                    min="1"
+                    value="${Number(item.sort_order || index + 1)}"
+                    title="Порядок"
+                  >
+
+                  <label class="switch">
+
+                    <input
+                      id="menu-active-${esc(item.id)}"
+                      type="checkbox"
+                      ${item.is_active ? "checked" : ""}
+                    >
+
+                    Вкл.
+
+                  </label>
+
+                </div>
+
+                <div class="menu-actions">
+
+                  <button
+                    class="small-dark"
+                    onclick="saveMenuItem('${esc(item.id)}')"
+                  >
+                    Сохранить
+                  </button>
+
+                  <button
+                    class="small-button"
+                    onclick="openMenuContent('${esc(item.section_key)}')"
+                  >
+                    ✏️ Содержимое
+                  </button>
+
+                  <button
+                    class="small-button"
+                    onclick="toggleSubmenuManager('${esc(item.menu_key)}')"
+                  >
+                    🔘 Подменю
+                  </button>
+
+                  <button
+                    class="menu-delete"
+                    onclick="deleteMenuItem('${esc(item.id)}')"
+                  >
+                    🗑 Удалить
+                  </button>
+
+                </div>
+
+                <div
+                  class="submenu-box"
+                  id="submenu-box-${esc(item.menu_key)}"
+                >
+                  <div class="submenu-header">
+                    <h3>Подменю: ${esc(item.title)}</h3>
+
+                    <div class="submenu-note">
+                      Здесь можно создавать дополнительные кнопки.
+                      У каждой кнопки можно выбрать:
+                      <strong>карточка прямо в боте</strong>
+                      или обычная <strong>ссылка</strong>.
+                    </div>
+                  </div>
+
+                  <div id="submenu-list-${esc(item.menu_key)}">
+                    <div class="submenu-empty">
+                      Загружаем подменю...
+                    </div>
+                  </div>
+
+                  <div class="submenu-add-box">
+                    <button
+                      class="save-button"
+                      onclick="addSubmenuItem('${esc(item.menu_key)}')"
+                    >
+                      ＋ Добавить кнопку подменю
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      async function saveMenuItem(id) {
+        const title = document.getElementById("menu-title-" + id).value.trim();
+
+        const sortOrder = Number(
+          document.getElementById("menu-order-" + id).value,
+        );
+
+        const isActive = document.getElementById("menu-active-" + id).checked;
+
+        if (!title) {
+          alert("Введите название пункта меню.");
+          return;
+        }
+
+        if (!sortOrder || sortOrder < 1) {
+          alert("Порядок должен быть не меньше 1.");
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_menu_items")
+          .update({
+            title,
+            sort_order: sortOrder,
+            is_active: isActive,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка сохранения:\n\n" + error.message);
+          return;
+        }
+
+        document.getElementById("menuManagerStatus").textContent =
+          "Изменения сохранены ✓";
+
+        await loadMenuItems();
+
+        setTimeout(() => {
+          document.getElementById("menuManagerStatus").textContent = "";
+        }, 3000);
+      }
+
+      function makeSectionKey(title) {
+        let value = String(title || "")
+          .toLowerCase()
+          .trim();
+
+        const translit = {
+          а: "a",
+          б: "b",
+          в: "v",
+          г: "g",
+          д: "d",
+          е: "e",
+          ё: "e",
+          ж: "zh",
+          з: "z",
+          и: "i",
+          й: "j",
+          к: "k",
+          л: "l",
+          м: "m",
+          н: "n",
+          о: "o",
+          п: "p",
+          р: "r",
+          с: "s",
+          т: "t",
+          у: "u",
+          ф: "f",
+          х: "h",
+          ц: "c",
+          ч: "ch",
+          ш: "sh",
+          щ: "sch",
+          ъ: "",
+          ы: "y",
+          ь: "",
+          э: "e",
+          ю: "yu",
+          я: "ya",
+        };
+
+        value = value
+          .split("")
+          .map((char) => (translit[char] !== undefined ? translit[char] : char))
+          .join("");
+
+        value = value.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+
+        if (!value) {
+          value = "section";
+        }
+
+        return value;
+      }
+
+      async function makeUniqueSectionKey(title) {
+        let base = makeSectionKey(title);
+
+        let key = "submenu_" + base;
+
+        const { data } = await supabaseClient
+          .from("bot_content")
+          .select("section_key")
+          .like("section_key", key + "%");
+
+        const existing = new Set((data || []).map((item) => item.section_key));
+
+        if (!existing.has(key)) {
+          return key;
+        }
+
+        let number = 2;
+
+        while (existing.has(key + "_" + number)) {
+          number++;
+        }
+
+        return key + "_" + number;
+      }
+
+      async function addMenuItem() {
+        const title = document.getElementById("newMenuTitle").value.trim();
+
+        let sectionKey = document
+          .getElementById("newMenuSectionKey")
+          .value.trim();
+
+        const sortOrder =
+          Number(document.getElementById("newMenuOrder").value) || 99;
+
+        if (!title) {
+          alert("Введите название нового пункта.");
+          return;
+        }
+
+        if (!sectionKey) {
+          sectionKey = makeSectionKey(title);
+        }
+
+        sectionKey = sectionKey.toLowerCase().replace(/[^a-z0-9_]/g, "_");
+
+        const exists = menuItems.some(
+          (item) =>
+            item.section_key === sectionKey || item.menu_key === sectionKey,
+        );
+
+        if (exists) {
+          alert(
+            "Такой технический ключ уже используется.\n\n" +
+              "Введите другой ключ.",
+          );
+
+          return;
+        }
+
+        const menuKey = "menu_" + Date.now();
+
+        const { error } = await supabaseClient.from("bot_menu_items").insert({
+          menu_key: menuKey,
+          title,
+          section_key: sectionKey,
+          sort_order: sortOrder,
+          is_active: true,
+        });
+
+        if (error) {
+          alert("Ошибка добавления:\n\n" + error.message);
+          return;
+        }
+
+        const { error: contentError } = await supabaseClient
+          .from("bot_content")
+          .insert({
+            section_key: sectionKey,
+            title: title,
+            text: "",
+            image_url: null,
+            sort_order: 0,
+            is_active: true,
+          });
+
+        if (
+          contentError &&
+          !String(contentError.message || "")
+            .toLowerCase()
+            .includes("duplicate")
+        ) {
+          console.warn("Не удалось создать пустой контент:", contentError);
+        }
+
+        document.getElementById("newMenuTitle").value = "";
+
+        document.getElementById("newMenuSectionKey").value = "";
+
+        await loadMenuItems();
+
+        document.getElementById("menuManagerStatus").textContent =
+          "Новый пункт добавлен ✓";
+      }
+
+      async function deleteMenuItem(id) {
+        const item = menuItems.find((x) => x.id === id);
+
+        if (!item) {
+          return;
+        }
+
+        const ok = confirm(
+          "Удалить пункт меню?\n\n" +
+            item.title +
+            "\n\n" +
+            "Содержимое раздела при этом НЕ будет удалено.",
+        );
+
+        if (!ok) {
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_menu_items")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка удаления:\n\n" + error.message);
+          return;
+        }
+
+        await loadMenuItems();
+
+        document.getElementById("menuManagerStatus").textContent =
+          "Пункт удалён ✓";
+      }
+
+      function renderDynamicSidebar() {
+        const box = document.getElementById("dynamicSidebar");
+
+        const activeItems = menuItems
+          .filter((item) => item.is_active)
+          .sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
+
+        box.innerHTML = activeItems
+          .map((item) => {
+            return `
+              <button
+                class="menu-button dynamic-section-button"
+                data-section="${esc(item.section_key)}"
+                onclick="showSection('${esc(item.section_key)}', this)"
+              >
+                ${esc(item.title)}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      async function renderDynamicSections() {
+        const root = document.getElementById("dynamicSections");
+
+        root.innerHTML = "";
+
+        for (const item of menuItems) {
+          const section = document.createElement("section");
+
+          section.className = "section";
+
+          section.id = item.section_key;
+
+          section.innerHTML = `
+            <div id="editor-${esc(item.section_key)}"></div>
+          `;
+
+          root.appendChild(section);
+
+          await loadContentSection(item.section_key, item.title, item.menu_key);
+        }
+      }
+
+      async function openMenuContent(sectionKey) {
+        const buttons = document.querySelectorAll(".dynamic-section-button");
+
+        let targetButton = null;
+
+        buttons.forEach((button) => {
+          if (button.dataset.section === sectionKey) {
+            targetButton = button;
+          }
+        });
+
+        if (targetButton) {
+          showSection(sectionKey, targetButton);
+        } else {
+          document
+            .querySelectorAll(".section")
+            .forEach((section) => section.classList.remove("active"));
+
+          const section = document.getElementById(sectionKey);
+
+          if (section) {
+            section.classList.add("active");
+          }
+        }
+
+        const menuItem = menuItems.find(
+          (item) => item.section_key === sectionKey,
+        );
+
+        await loadContentSection(
+          sectionKey,
+          menuItem?.title || "",
+          menuItem?.menu_key || "",
+        );
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — ЗАГРУЗКА
+      ======================================================== */
+
+      async function loadSubmenuItems(parentMenuKey) {
+        const { data, error } = await supabaseClient
+          .from("bot_submenu_items")
+          .select("*")
+          .eq("parent_menu_key", parentMenuKey)
+          .order("sort_order", {
+            ascending: true,
+          });
+
+        if (error) {
+          console.error("Ошибка загрузки подменю:", error);
+
+          return [];
+        }
+
+        submenuCache[parentMenuKey] = data || [];
+
+        return data || [];
+      }
+
+      async function toggleSubmenuManager(parentMenuKey) {
+        const box = document.getElementById("submenu-box-" + parentMenuKey);
+
+        if (!box) {
+          return;
+        }
+
+        const wasOpen = box.classList.contains("open");
+
+        document.querySelectorAll(".submenu-box").forEach((item) => {
+          item.classList.remove("open");
+        });
+
+        if (wasOpen) {
+          return;
+        }
+
+        box.classList.add("open");
+
+        await refreshSubmenuForMenu(parentMenuKey);
+      }
+
+      async function refreshSubmenuForMenu(parentMenuKey) {
+        const list = document.getElementById("submenu-list-" + parentMenuKey);
+
+        if (list) {
+          list.innerHTML = '<div class="submenu-empty">Загружаем...</div>';
+        }
+
+        const items = await loadSubmenuItems(parentMenuKey);
+
+        if (list) {
+          renderSubmenuRows(parentMenuKey, items);
+        }
+
+        await refreshInlineSubmenu(parentMenuKey, items);
+      }
+
+      /* ========================================================
+         НОВЫЙ ВСТРОЕННЫЙ МЕНЕДЖЕР ПОДМЕНЮ
+      ======================================================== */
+
+      async function renderInlineSubmenu(sectionKey, menuKey, items = null) {
+        const root = document.getElementById("inline-submenu-" + sectionKey);
+
+        if (!root || !menuKey) {
+          return;
+        }
+
+        if (!items) {
+          items = await loadSubmenuItems(menuKey);
+        }
+
+        root.innerHTML = `
+          <div class="inline-submenu-box">
+
+            <div class="inline-submenu-header">
+
+              <h2>Услуги этого раздела</h2>
+
+              <div class="hint">
+                Здесь создаются кнопки, которые клиент увидит после
+                нажатия на «${esc(getSectionTitle(sectionKey, ""))}».
+                Можно сделать карточку прямо в боте или обычную ссылку.
+              </div>
+
+            </div>
+
+            <div id="inline-submenu-list-${esc(sectionKey)}"></div>
+
+            <div class="actions">
+              <button
+                class="save-button"
+                onclick="addInlineSubmenuItem('${esc(menuKey)}')"
+              >
+                ＋ Добавить услугу
+              </button>
+            </div>
+
+          </div>
+        `;
+
+        renderInlineSubmenuRows(sectionKey, menuKey, items);
+      }
+
+      async function refreshInlineSubmenu(menuKey, items = null) {
+        const menuItem = menuItems.find((item) => item.menu_key === menuKey);
+
+        if (!menuItem) {
+          return;
+        }
+
+        const root = document.getElementById(
+          "inline-submenu-" + menuItem.section_key,
+        );
+
+        if (!root) {
+          return;
+        }
+
+        if (!items) {
+          items = await loadSubmenuItems(menuKey);
+        }
+
+        renderInlineSubmenuRows(menuItem.section_key, menuKey, items);
+      }
+
+      function renderInlineSubmenuRows(sectionKey, menuKey, items) {
+        const list = document.getElementById(
+          "inline-submenu-list-" + sectionKey,
+        );
+
+        if (!list) {
+          return;
+        }
+
+        if (!items.length) {
+          list.innerHTML = `
+            <div class="inline-submenu-empty">
+              Услуг пока нет.
+              Нажмите «＋ Добавить услугу».
+            </div>
+          `;
+
+          return;
+        }
+
+        list.innerHTML = items
+          .map((item, index) => {
+            const isContent = item.action_type === "content";
+
+            return `
+              <div
+                class="inline-submenu-item"
+                id="inline-submenu-item-${esc(item.id)}"
+              >
+
+                <div class="inline-submenu-grid">
+
+                  <div>
+                    <label class="hint">
+                      Название
+                    </label>
+
+                    <input
+                      id="inline-title-${esc(item.id)}"
+                      value="${esc(item.title)}"
+                      placeholder="Например: Восстановление номера"
+                    >
+                  </div>
+
+                  <div>
+                    <label class="hint">
+                      Тип
+                    </label>
+
+                    <select
+                      id="inline-type-${esc(item.id)}"
+                      onchange="inlineSubmenuTypeChanged('${esc(
+                        item.id,
+                      )}', '${esc(menuKey)}')"
+                    >
+                      <option
+                        value="content"
+                        ${isContent ? "selected" : ""}
+                      >
+                        📄 Карточка в боте
+                      </option>
+
+                      <option
+                        value="url"
+                        ${!isContent ? "selected" : ""}
+                      >
+                        🔗 Ссылка
+                      </option>
+                    </select>
+                  </div>
+
+                  <div
+                    id="inline-value-column-${esc(item.id)}"
+                  >
+                    ${
+                      isContent
+                        ? `
+                          <label class="hint">
+                            Карточка
+                          </label>
+
+                          <div class="inline-submenu-type-note">
+                            Карточка:
+                            <strong style="margin-left:5px">
+                              ${esc(item.action_value)}
+                            </strong>
+                          </div>
+                        `
+                        : `
+                          <label class="hint">
+                            URL ссылки
+                          </label>
+
+                          <input
+                            id="inline-url-${esc(item.id)}"
+                            value="${esc(item.action_value)}"
+                            placeholder="https://..."
+                          >
+                        `
+                    }
+                  </div>
+
+                  <div>
+                    <label class="hint">
+                      Порядок
+                    </label>
+
+                    <input
+                      id="inline-order-${esc(item.id)}"
+                      type="number"
+                      min="1"
+                      value="${Number(item.sort_order || index + 1)}"
+                    >
+                  </div>
+
+                </div>
+
+                <div style="margin-top:12px">
+                  <label class="switch">
+
+                    <input
+                      id="inline-active-${esc(item.id)}"
+                      type="checkbox"
+                      ${item.is_active ? "checked" : ""}
+                    >
+
+                    Включена
+
+                  </label>
+                </div>
+
+                <div class="inline-submenu-actions">
+
+                  ${
+                    isContent
+                      ? `
+                        <button
+                          class="small-button"
+                          onclick="openSubmenuContent(
+                            '${esc(item.action_value)}',
+                            '${esc(item.title)}'
+                          )"
+                        >
+                          ✏️ Редактировать карточку
+                        </button>
+                      `
+                      : ""
+                  }
+
+                  <button
+                    class="small-dark"
+                    onclick="saveInlineSubmenuItem(
+                      '${esc(item.id)}',
+                      '${esc(menuKey)}'
+                    )"
+                  >
+                    Сохранить
+                  </button>
+
+                  <button
+                    class="menu-delete"
+                    onclick="deleteInlineSubmenuItem(
+                      '${esc(item.id)}',
+                      '${esc(menuKey)}'
+                    )"
+                  >
+                    🗑 Удалить
+                  </button>
+
+                </div>
+
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      async function addInlineSubmenuItem(parentMenuKey) {
+        const parent = menuItems.find(
+          (item) => item.menu_key === parentMenuKey,
+        );
+
+        if (!parent) {
+          alert("Не найден пункт главного меню.");
+          return;
+        }
+
+        const currentItems =
+          submenuCache[parentMenuKey] ||
+          (await loadSubmenuItems(parentMenuKey));
+
+        const number = currentItems.length + 1;
+
+        const title = "Новая услуга " + number;
+
+        const sectionKey = await makeUniqueSectionKey(title);
+
+        const { error: contentError } = await supabaseClient
+          .from("bot_content")
+          .insert({
+            section_key: sectionKey,
+            title: title,
+            text: "",
+            image_url: null,
+            sort_order: 0,
+            is_active: true,
+          });
+
+        if (contentError) {
+          alert("Не удалось создать карточку:\n\n" + contentError.message);
+
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .insert({
+            parent_menu_key: parentMenuKey,
+            title: title,
+            action_type: "content",
+            action_value: sectionKey,
+            sort_order: number,
+            is_active: true,
+          });
+
+        if (error) {
+          alert("Не удалось создать услугу:\n\n" + error.message);
+
+          return;
+        }
+
+        await refreshSubmenuForMenu(parentMenuKey);
+
+        setTimeout(() => {
+          const button = document.querySelector(
+            `[onclick*="openSubmenuContent('${sectionKey}'"]`,
+          );
+
+          if (!button) {
+            return;
+          }
+        }, 100);
+      }
+
+      async function inlineSubmenuTypeChanged(id, parentMenuKey) {
+        const type = document.getElementById("inline-type-" + id)?.value;
+
+        if (!type) {
+          return;
+        }
+
+        const item = Object.values(submenuCache)
+          .flat()
+          .find((x) => x.id === id);
+
+        if (!item) {
+          return;
+        }
+
+        const column = document.getElementById("inline-value-column-" + id);
+
+        if (!column) {
+          return;
+        }
+
+        if (type === "url") {
+          column.innerHTML = `
+            <label class="hint">
+              URL ссылки
+            </label>
+
+            <input
+              id="inline-url-${esc(id)}"
+              value="${
+                item.action_type === "url" ? esc(item.action_value) : ""
+              }"
+              placeholder="https://..."
+            >
+          `;
+
+          return;
+        }
+
+        let sectionKey = item.action_value;
+
+        if (!sectionKey || item.action_type !== "content") {
+          const title = document
+            .getElementById("inline-title-" + id)
+            ?.value.trim();
+
+          sectionKey = await makeUniqueSectionKey(title || "карточка");
+
+          const { error } = await supabaseClient.from("bot_content").insert({
+            section_key: sectionKey,
+            title: title || "Новая карточка",
+            text: "",
+            image_url: null,
+            sort_order: 0,
+            is_active: true,
+          });
+
+          if (error) {
+            alert("Не удалось создать карточку:\n\n" + error.message);
+
+            return;
+          }
+
+          item.action_value = sectionKey;
+        }
+
+        item.action_type = "content";
+
+        column.innerHTML = `
+          <label class="hint">
+            Карточка
+          </label>
+
+          <div class="inline-submenu-type-note">
+            Карточка:
+            <strong style="margin-left:5px">
+              ${esc(sectionKey)}
+            </strong>
+          </div>
+        `;
+      }
+
+      async function saveInlineSubmenuItem(id, parentMenuKey) {
+        const title = document
+          .getElementById("inline-title-" + id)
+          ?.value.trim();
+
+        const type = document.getElementById("inline-type-" + id)?.value;
+
+        const order = Number(
+          document.getElementById("inline-order-" + id)?.value,
+        );
+
+        const active = document.getElementById("inline-active-" + id)?.checked;
+
+        if (!title) {
+          alert("Введите название услуги.");
+          return;
+        }
+
+        if (!order || order < 1) {
+          alert("Порядок должен быть не меньше 1.");
+          return;
+        }
+
+        let actionValue = "";
+
+        if (type === "url") {
+          const urlInput = document.getElementById("inline-url-" + id);
+
+          actionValue = urlInput ? urlInput.value.trim() : "";
+
+          if (!actionValue) {
+            alert("Введите URL ссылки.");
+            return;
+          }
+
+          if (!/^https?:\/\//i.test(actionValue)) {
+            alert("Ссылка должна начинаться с http:// или https://");
+
+            return;
+          }
+        } else {
+          const cachedItem = Object.values(submenuCache)
+            .flat()
+            .find((x) => x.id === id);
+
+          actionValue = cachedItem?.action_value || "";
+
+          if (!actionValue) {
+            actionValue = await makeUniqueSectionKey(title);
+
+            const { error: contentError } = await supabaseClient
+              .from("bot_content")
+              .insert({
+                section_key: actionValue,
+                title: title,
+                text: "",
+                image_url: null,
+                sort_order: 0,
+                is_active: true,
+              });
+
+            if (contentError) {
+              alert("Не удалось создать карточку:\n\n" + contentError.message);
+
+              return;
+            }
+          }
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .update({
+            title,
+            action_type: type,
+            action_value: actionValue,
+            sort_order: order,
+            is_active: active,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка сохранения:\n\n" + error.message);
+
+          return;
+        }
+
+        await refreshSubmenuForMenu(parentMenuKey);
+
+        document.getElementById("menuManagerStatus").textContent =
+          "Услуга сохранена ✓";
+
+        setTimeout(() => {
+          const status = document.getElementById("menuManagerStatus");
+
+          if (status) {
+            status.textContent = "";
+          }
+        }, 3000);
+      }
+
+      async function deleteInlineSubmenuItem(id, parentMenuKey) {
+        const cachedItem = Object.values(submenuCache)
+          .flat()
+          .find((x) => x.id === id);
+
+        if (!cachedItem) {
+          return;
+        }
+
+        const ok = confirm(
+          "Удалить услугу?\n\n" +
+            cachedItem.title +
+            "\n\n" +
+            "Карточка в bot_content при этом НЕ будет удалена.",
+        );
+
+        if (!ok) {
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка удаления:\n\n" + error.message);
+
+          return;
+        }
+
+        await refreshSubmenuForMenu(parentMenuKey);
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — РЕНДЕР СТАРОГО МЕНЕДЖЕРА
+      ======================================================== */
+
+      function renderSubmenuRows(parentMenuKey, items) {
+        const list = document.getElementById("submenu-list-" + parentMenuKey);
+
+        if (!list) {
+          return;
+        }
+
+        if (!items.length) {
+          list.innerHTML = `
+            <div class="submenu-empty">
+              Подменю пока пустое.
+              Нажмите «＋ Добавить кнопку подменю».
+            </div>
+          `;
+
+          return;
+        }
+
+        list.innerHTML = items
+          .map((item, index) => {
+            const isContent = item.action_type === "content";
+
+            return `
+              <div
+                class="submenu-item"
+                id="submenu-item-${esc(item.id)}"
+              >
+
+                <div class="submenu-grid">
+
+                  <div>
+                    <label class="hint">
+                      Название кнопки
+                    </label>
+
+                    <input
+                      id="submenu-title-${esc(item.id)}"
+                      value="${esc(item.title)}"
+                      placeholder="Например: Восстановление номера"
+                    >
+                  </div>
+
+                  <div>
+                    <label class="hint">
+                      Тип
+                    </label>
+
+                    <select
+                      id="submenu-type-${esc(item.id)}"
+                      onchange="submenuTypeChanged('${esc(item.id)}')"
+                    >
+                      <option
+                        value="content"
+                        ${isContent ? "selected" : ""}
+                      >
+                        📄 Карточка в боте
+                      </option>
+
+                      <option
+                        value="url"
+                        ${!isContent ? "selected" : ""}
+                      >
+                        🔗 Ссылка
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="hint">
+                      ${isContent ? "Карточка" : "URL ссылки"}
+                    </label>
+
+                    ${
+                      isContent
+                        ? `
+                          <div
+                            class="submenu-type-note"
+                            id="submenu-value-${esc(item.id)}"
+                          >
+                            Карточка:
+                            <strong>
+                              ${esc(item.action_value)}
+                            </strong>
+                          </div>
+                        `
+                        : `
+                          <input
+                            id="submenu-url-${esc(item.id)}"
+                            value="${esc(item.action_value)}"
+                            placeholder="https://..."
+                          >
+                        `
+                    }
+                  </div>
+
+                  <div>
+                    <label class="hint">
+                      Порядок
+                    </label>
+
+                    <input
+                      id="submenu-order-${esc(item.id)}"
+                      type="number"
+                      min="1"
+                      value="${Number(item.sort_order || index + 1)}"
+                    >
+                  </div>
+
+                </div>
+
+                <div style="margin-top:12px">
+                  <label class="switch">
+
+                    <input
+                      id="submenu-active-${esc(item.id)}"
+                      type="checkbox"
+                      ${item.is_active ? "checked" : ""}
+                    >
+
+                    Включена
+
+                  </label>
+                </div>
+
+                <div class="submenu-actions">
+
+                  ${
+                    isContent
+                      ? `
+                        <button
+                          class="small-button"
+                          onclick="openSubmenuContent(
+                            '${esc(item.action_value)}',
+                            '${esc(item.title)}'
+                          )"
+                        >
+                          ✏️ Содержимое
+                        </button>
+                      `
+                      : ""
+                  }
+
+                  <button
+                    class="small-dark"
+                    onclick="saveSubmenuItem('${esc(item.id)}')"
+                  >
+                    Сохранить
+                  </button>
+
+                  <button
+                    class="menu-delete"
+                    onclick="deleteSubmenuItem('${esc(item.id)}')"
+                  >
+                    🗑 Удалить
+                  </button>
+
+                </div>
+
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — ИЗМЕНЕНИЕ ТИПА СТАРОГО МЕНЕДЖЕРА
+      ======================================================== */
+
+      async function submenuTypeChanged(id) {
+        const type = document.getElementById("submenu-type-" + id).value;
+
+        const item = Object.values(submenuCache)
+          .flat()
+          .find((x) => x.id === id);
+
+        if (!item) {
+          return;
+        }
+
+        const row = document.getElementById("submenu-item-" + id);
+
+        if (!row) {
+          return;
+        }
+
+        const valueColumn = row.querySelector(".submenu-grid").children[2];
+
+        if (type === "url") {
+          valueColumn.innerHTML = `
+            <label class="hint">
+              URL ссылки
+            </label>
+
+            <input
+              id="submenu-url-${esc(id)}"
+              value="${
+                item.action_type === "url" ? esc(item.action_value) : ""
+              }"
+              placeholder="https://..."
+            >
+          `;
+
+          return;
+        }
+
+        let sectionKey = item.action_value;
+
+        if (!sectionKey || item.action_type !== "content") {
+          const title = document
+            .getElementById("submenu-title-" + id)
+            .value.trim();
+
+          sectionKey = await makeUniqueSectionKey(title || "карточка");
+
+          const { error } = await supabaseClient.from("bot_content").insert({
+            section_key: sectionKey,
+            title: title || "Новая карточка",
+            text: "",
+            image_url: null,
+            sort_order: 0,
+            is_active: true,
+          });
+
+          if (error) {
+            alert("Не удалось создать карточку:\n\n" + error.message);
+
+            return;
+          }
+
+          item.action_value = sectionKey;
+        }
+
+        item.action_type = "content";
+        item.action_value = sectionKey;
+
+        valueColumn.innerHTML = `
+          <label class="hint">
+            Карточка
+          </label>
+
+          <div
+            class="submenu-type-note"
+            id="submenu-value-${esc(id)}"
+          >
+            Карточка:
+            <strong>
+              ${esc(sectionKey)}
+            </strong>
+          </div>
+        `;
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — ДОБАВЛЕНИЕ СТАРОГО МЕНЕДЖЕРА
+      ======================================================== */
+
+      async function addSubmenuItem(parentMenuKey) {
+        const parent = menuItems.find(
+          (item) => item.menu_key === parentMenuKey,
+        );
+
+        if (!parent) {
+          alert("Не найден пункт главного меню.");
+          return;
+        }
+
+        const currentItems =
+          submenuCache[parentMenuKey] ||
+          (await loadSubmenuItems(parentMenuKey));
+
+        const number = currentItems.length + 1;
+
+        const title = "Новая кнопка " + number;
+
+        const sectionKey = await makeUniqueSectionKey(title);
+
+        const { error: contentError } = await supabaseClient
+          .from("bot_content")
+          .insert({
+            section_key: sectionKey,
+            title: title,
+            text: "",
+            image_url: null,
+            sort_order: 0,
+            is_active: true,
+          });
+
+        if (contentError) {
+          alert("Не удалось создать карточку:\n\n" + contentError.message);
+
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .insert({
+            parent_menu_key: parentMenuKey,
+            title: title,
+            action_type: "content",
+            action_value: sectionKey,
+            sort_order: number,
+            is_active: true,
+          });
+
+        if (error) {
+          alert("Не удалось создать кнопку подменю:\n\n" + error.message);
+
+          return;
+        }
+
+        await refreshSubmenuForMenu(parentMenuKey);
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — СОХРАНЕНИЕ СТАРОГО МЕНЕДЖЕРА
+      ======================================================== */
+
+      async function saveSubmenuItem(id) {
+        const title = document
+          .getElementById("submenu-title-" + id)
+          .value.trim();
+
+        const type = document.getElementById("submenu-type-" + id).value;
+
+        const order = Number(
+          document.getElementById("submenu-order-" + id).value,
+        );
+
+        const active = document.getElementById("submenu-active-" + id).checked;
+
+        if (!title) {
+          alert("Введите название кнопки.");
+          return;
+        }
+
+        if (!order || order < 1) {
+          alert("Порядок должен быть не меньше 1.");
+          return;
+        }
+
+        let actionValue = "";
+
+        if (type === "url") {
+          const urlInput = document.getElementById("submenu-url-" + id);
+
+          actionValue = urlInput ? urlInput.value.trim() : "";
+
+          if (!actionValue) {
+            alert("Введите URL ссылки.");
+            return;
+          }
+
+          if (!/^https?:\/\//i.test(actionValue)) {
+            alert("Ссылка должна начинаться с http:// или https://");
+
+            return;
+          }
+        } else {
+          const cachedItem = Object.values(submenuCache)
+            .flat()
+            .find((x) => x.id === id);
+
+          actionValue = cachedItem?.action_value || "";
+
+          if (!actionValue) {
+            actionValue = await makeUniqueSectionKey(title);
+
+            const { error: contentError } = await supabaseClient
+              .from("bot_content")
+              .insert({
+                section_key: actionValue,
+                title: title,
+                text: "",
+                image_url: null,
+                sort_order: 0,
+                is_active: true,
+              });
+
+            if (contentError) {
+              alert("Не удалось создать карточку:\n\n" + contentError.message);
+
+              return;
+            }
+          }
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .update({
+            title,
+            action_type: type,
+            action_value: actionValue,
+            sort_order: order,
+            is_active: active,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка сохранения:\n\n" + error.message);
+
+          return;
+        }
+
+        const parentMenuKey = Object.keys(submenuCache).find((key) =>
+          submenuCache[key].some((item) => item.id === id),
+        );
+
+        if (parentMenuKey) {
+          await refreshSubmenuForMenu(parentMenuKey);
+        }
+
+        document.getElementById("menuManagerStatus").textContent =
+          "Подменю сохранено ✓";
+
+        setTimeout(() => {
+          document.getElementById("menuManagerStatus").textContent = "";
+        }, 3000);
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — УДАЛЕНИЕ СТАРОГО МЕНЕДЖЕРА
+      ======================================================== */
+
+      async function deleteSubmenuItem(id) {
+        const cachedItem = Object.values(submenuCache)
+          .flat()
+          .find((x) => x.id === id);
+
+        if (!cachedItem) {
+          return;
+        }
+
+        const ok = confirm(
+          "Удалить кнопку подменю?\n\n" +
+            cachedItem.title +
+            "\n\n" +
+            "Карточка в bot_content при этом НЕ будет удалена.",
+        );
+
+        if (!ok) {
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_submenu_items")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка удаления:\n\n" + error.message);
+
+          return;
+        }
+
+        const parentMenuKey = Object.keys(submenuCache).find((key) =>
+          submenuCache[key].some((item) => item.id === id),
+        );
+
+        if (parentMenuKey) {
+          await refreshSubmenuForMenu(parentMenuKey);
+        }
+      }
+
+      /* ========================================================
+         ПОДМЕНЮ — ОТКРЫТИЕ КАРТОЧКИ
+      ======================================================== */
+
+      async function openSubmenuContent(sectionKey, titleFromButton = "") {
+        const root = document.getElementById("submenuContentSections");
+
+        if (!root) {
+          return;
+        }
+
+        const sectionId = "submenu-editor-" + sectionKey;
+
+        let section = document.getElementById(sectionId);
+
+        if (!section) {
+          section = document.createElement("section");
+
+          section.className = "section";
+
+          section.id = sectionId;
+
+          section.innerHTML = `
+            <div
+              id="submenu-editor-content-${esc(sectionKey)}"
+            ></div>
+          `;
+
+          root.appendChild(section);
+        }
+
+        document
+          .querySelectorAll(".section")
+          .forEach((item) => item.classList.remove("active"));
+
+        document
+          .querySelectorAll(".menu-button")
+          .forEach((item) => item.classList.remove("active"));
+
+        section.classList.add("active");
+
+        const editorRoot = document.getElementById(
+          "submenu-editor-content-" + sectionKey,
+        );
+
+        if (!editorRoot) {
+          return;
+        }
+
+        editorRoot.innerHTML = `
+          <div
+            class="actions"
+            style="margin-top:0"
+          >
+            <button
+              class="small-button"
+              onclick="returnToMenuManager()"
+            >
+              ← Вернуться к меню бота
+            </button>
+          </div>
+
+          <div
+            id="submenu-real-editor-${esc(sectionKey)}"
+          ></div>
+        `;
+
+        await loadSubmenuContentSection(sectionKey, titleFromButton);
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      function returnToMenuManager() {
+        const button = document.querySelector(
+          '.menu-button[onclick*="menuManager"]',
+        );
+
+        showSection("menuManager", button);
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      async function loadSubmenuContentSection(
+        sectionKey,
+        titleFromButton = "",
+      ) {
+        const { data, error } = await supabaseClient
+          .from("bot_content")
+          .select("*")
+          .eq("section_key", sectionKey)
+          .order("sort_order", {
+            ascending: true,
+          });
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        const ids = (data || []).map((item) => item.id);
+
+        let buttons = [];
+
+        if (ids.length) {
+          const result = await supabaseClient
+            .from("bot_content_buttons")
+            .select("*")
+            .in("content_id", ids)
+            .order("sort_order", {
+              ascending: true,
+            });
+
+          if (result.error) {
+            console.error(result.error);
+          } else {
+            buttons = result.data || [];
+          }
+        }
+
+        contentCache[sectionKey] = (data || []).map((item) => ({
+          ...item,
+          buttons: buttons.filter((b) => b.content_id === item.id),
+        }));
+
+        renderSubmenuContentSection(sectionKey, titleFromButton);
+      }
+
+      function renderSubmenuContentSection(sectionKey, titleFromButton = "") {
+        const root = document.getElementById(
+          "submenu-real-editor-" + sectionKey,
+        );
+
+        if (!root) {
+          return;
+        }
+
+        const items = contentCache[sectionKey] || [];
+
+        let title = titleFromButton;
+
+        if (!title) {
+          title = items[0]?.title || sectionKey;
+        }
+
+        root.innerHTML = `
+          <h1 class="page-title">
+            ${esc(title)}
+          </h1>
+
+          <p class="page-description">
+            Это карточка, которую клиент увидит прямо в Telegram.
+            Можно добавить заголовок, описание, изображение и
+            дополнительные кнопки со ссылками.
+          </p>
+
+          <div
+            id="blocks-${esc(sectionKey)}"
+          ></div>
+
+          <div class="actions">
+
+            <button
+              class="button"
+              onclick="addBlock('${esc(sectionKey)}')"
+            >
+              ＋ Добавить блок
+            </button>
+
+            <button
+              class="save-button"
+              onclick="saveContentSection('${esc(sectionKey)}')"
+            >
+              Сохранить карточку
+            </button>
+
+          </div>
+
+          <div
+            class="status"
+            id="status-${esc(sectionKey)}"
+          ></div>
+        `;
+
+        const box = document.getElementById("blocks-" + sectionKey);
+
+        if (!items.length) {
+          box.innerHTML = `
+            <div class="card">
+              <p class="muted">
+                Пока нет блоков.
+                Нажмите «Добавить блок».
+              </p>
+            </div>
+          `;
+        } else {
+          items.forEach((item, index) => renderBlock(sectionKey, item, index));
+        }
+      }
+
+      /* ========================================================
+         КОНТЕНТ
+      ======================================================== */
+
+      async function loadContentSection(
+        sectionKey,
+        titleFromMenu = "",
+        menuKey = "",
+      ) {
+        const { data, error } = await supabaseClient
+          .from("bot_content")
+          .select("*")
+          .eq("section_key", sectionKey)
+          .order("sort_order", {
+            ascending: true,
+          });
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        const ids = (data || []).map((item) => item.id);
+
+        let buttons = [];
+
+        if (ids.length) {
+          const result = await supabaseClient
+            .from("bot_content_buttons")
+            .select("*")
+            .in("content_id", ids)
+            .order("sort_order", {
+              ascending: true,
+            });
+
+          if (result.error) {
+            console.error(result.error);
+          } else {
+            buttons = result.data || [];
+          }
+        }
+
+        contentCache[sectionKey] = (data || []).map((item) => ({
+          ...item,
+          buttons: buttons.filter((b) => b.content_id === item.id),
+        }));
+
+        renderContentSection(sectionKey, titleFromMenu, menuKey);
+      }
+
+      function getSectionTitle(sectionKey, fallback = "") {
+        const item = menuItems.find((x) => x.section_key === sectionKey);
+
+        return item?.title || fallback || sectionKey;
+      }
+
+      function renderContentSection(
+        sectionKey,
+        titleFromMenu = "",
+        menuKey = "",
+      ) {
+        const root = document.getElementById("editor-" + sectionKey);
+
+        if (!root) {
+          return;
+        }
+
+        const items = contentCache[sectionKey] || [];
+
+        const title = getSectionTitle(sectionKey, titleFromMenu);
+
+        root.innerHTML = `
+          <h1 class="page-title">
+            ${esc(title)}
+          </h1>
+
+          <p class="page-description">
+            Здесь отдельно управляются кнопки,
+            которые появляются после нажатия
+            на этот раздел, и отдельно содержимое
+            самого раздела.
+          </p>
+
+          ${
+            menuKey
+              ? `
+                <div
+                  id="inline-submenu-${esc(sectionKey)}"
+                ></div>
+              `
+              : ""
+          }
+
+          <div class="card">
+
+            <h2>
+              Содержимое раздела
+            </h2>
+
+            <p class="hint">
+              Это содержимое самого раздела «${esc(title)}».
+              Ссылки внутри карточек ниже —
+              это дополнительные кнопки внутри самого материала,
+              а не кнопки подменю.
+            </p>
+
+            <div
+              id="blocks-${esc(sectionKey)}"
+            ></div>
+
+            <div class="actions">
+
+              <button
+                class="button"
+                onclick="addBlock('${esc(sectionKey)}')"
+              >
+                ＋ Добавить блок
+              </button>
+
+              <button
+                class="save-button"
+                onclick="saveContentSection('${esc(sectionKey)}')"
+              >
+                Сохранить содержимое
+              </button>
+
+            </div>
+
+            <div
+              class="status"
+              id="status-${esc(sectionKey)}"
+            ></div>
+
+          </div>
+        `;
+
+        const box = document.getElementById("blocks-" + sectionKey);
+
+        if (!items.length) {
+          box.innerHTML = `
+            <div
+              style="
+                padding:15px;
+                background:#f8f6fc;
+                border-radius:10px;
+                color:#777;
+                margin-bottom:10px;
+              "
+            >
+              Пока нет блоков.
+              Нажмите «Добавить блок».
+            </div>
+          `;
+        } else {
+          items.forEach((item, index) => renderBlock(sectionKey, item, index));
+        }
+
+        if (menuKey) {
+          renderInlineSubmenu(sectionKey, menuKey);
+        }
+      }
+
+      function renderBlock(sectionKey, item, index) {
+        const box = document.getElementById("blocks-" + sectionKey);
+
+        if (!box) {
+          return;
+        }
+
+        const id =
+          item.id ||
+          "new_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+
+        const image = item.image_url
+          ? `
+            <img
+              class="image-preview"
+              src="${esc(item.image_url)}"
+            >
+          `
+          : "";
+
+        const buttons = (item.buttons || [])
+          .map(
+            (b) =>
+              `
+                  <div class="button-row">
+
+                    <input
+                      class="btn-text"
+                      placeholder="Название кнопки"
+                      value="${esc(b.button_text)}"
+                    >
+
+                    <input
+                      class="btn-url"
+                      placeholder="https://..."
+                      value="${esc(b.button_url)}"
+                    >
+
+                    <button
+                      class="remove-button"
+                      onclick="this.parentElement.remove()"
+                    >
+                      Удалить
+                    </button>
+
+                  </div>
+                `,
+          )
+          .join("");
+
+        const html = `
+          <div
+            class="block"
+            data-ui-id="${esc(id)}"
+            data-db-id="${esc(item.id || "")}"
+          >
+
+            <div class="block-head">
+
+              <div class="block-title">
+                Блок ${index + 1}
+              </div>
+
+              <button
+                class="danger"
+                onclick="this.closest('.block').remove()"
+              >
+                Удалить блок
+              </button>
+
+            </div>
+
+            <div class="field">
+
+              <label>
+                Заголовок
+              </label>
+
+              <input
+                class="item-title"
+                value="${esc(item.title || "")}"
+                placeholder="Например: Восстановление номера"
+              >
+
+            </div>
+
+            <div class="field">
+
+              <label>
+                Текст
+              </label>
+
+              <textarea
+                class="item-text"
+                placeholder="Текст, который увидит клиент..."
+              >${esc(item.text || "")}</textarea>
+
+            </div>
+
+            <div class="field">
+
+              <label>
+                Изображение
+              </label>
+
+              <input
+                class="image-file"
+                type="file"
+                accept="image/*"
+                onchange="previewImage(this)"
+              >
+
+              ${image}
+
+              <input
+                class="image-url"
+                type="hidden"
+                value="${esc(item.image_url || "")}"
+              >
+
+            </div>
+
+            <div class="buttons-box">
+
+              <strong>
+                Ссылки внутри карточки
+              </strong>
+
+              <p class="hint">
+                Эти кнопки находятся внутри самой карточки.
+                Например: «Подробнее» → ссылка на сайт.
+                Они не являются кнопками подменю.
+              </p>
+
+              <div class="button-list">
+                ${buttons}
+              </div>
+
+              <button
+                class="add-button"
+                onclick="addButton(this)"
+              >
+                ＋ Добавить ссылку в карточку
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+        box.insertAdjacentHTML("beforeend", html);
+      }
+
+      function addBlock(sectionKey) {
+        const box = document.getElementById("blocks-" + sectionKey);
+
+        if (!box) {
+          return;
+        }
+
+        const empty = box.querySelector(".card");
+
+        if (empty) {
+          empty.remove();
+        }
+
+        const count = box.querySelectorAll(".block").length;
+
+        renderBlock(
+          sectionKey,
+          {
+            title: "",
+            text: "",
+            image_url: "",
+            buttons: [],
+          },
+          count,
+        );
+      }
+
+      function addButton(btn) {
+        const list = btn.parentElement.querySelector(".button-list");
+
+        const row = document.createElement("div");
+
+        row.className = "button-row";
+
+        row.innerHTML = `
+          <input
+            class="btn-text"
+            placeholder="Название кнопки"
+          >
+
+          <input
+            class="btn-url"
+            placeholder="https://..."
+          >
+
+          <button
+            class="remove-button"
+          >
+            Удалить
+          </button>
+        `;
+
+        row.querySelector("button").onclick = () => row.remove();
+
+        list.appendChild(row);
+      }
+
+      function previewImage(input) {
+        const block = input.closest(".block");
+
+        let image = block.querySelector(".image-preview");
+
+        if (!image) {
+          image = document.createElement("img");
+
+          image.className = "image-preview";
+
+          input.parentElement.appendChild(image);
+        }
+
+        if (input.files[0]) {
+          image.src = URL.createObjectURL(input.files[0]);
+        }
+      }
+
+      async function uploadImage(file, folder = "content") {
+        if (!file) {
+          return "";
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error("Изображение больше 10 МБ.");
+        }
+
+        const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+        const path =
+          folder + "/" + Date.now() + "_" + crypto.randomUUID() + "_" + safe;
+
+        const { error } = await supabaseClient.storage
+          .from("bot-images")
+          .upload(path, file, {
+            upsert: false,
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        return supabaseClient.storage.from("bot-images").getPublicUrl(path).data
+          .publicUrl;
+      }
+
+      async function saveContentSection(sectionKey) {
+        const status = document.getElementById("status-" + sectionKey);
+
+        if (!status) {
+          return;
+        }
+
+        status.textContent = "Сохраняем...";
+
+        try {
+          const blocks = [
+            ...document.querySelectorAll("#blocks-" + sectionKey + " .block"),
+          ];
+
+          const oldItems = contentCache[sectionKey] || [];
+
+          for (const item of oldItems) {
+            if (!item.id) {
+              continue;
+            }
+
+            const result = await supabaseClient
+              .from("bot_content")
+              .delete()
+              .eq("id", item.id);
+
+            if (result.error) {
+              throw result.error;
+            }
+          }
+
+          for (let i = 0; i < blocks.length; i++) {
+            const block = blocks[i];
+
+            let imageUrl = block.querySelector(".image-url").value || "";
+
+            const file = block.querySelector(".image-file").files[0];
+
+            if (file) {
+              imageUrl = await uploadImage(file, "content");
+            }
+
+            const payload = {
+              section_key: sectionKey,
+
+              title: block.querySelector(".item-title").value.trim() || null,
+
+              text: block.querySelector(".item-text").value || null,
+
+              image_url: imageUrl || null,
+
+              sort_order: i,
+
+              is_active: true,
+            };
+
+            const inserted = await supabaseClient
+              .from("bot_content")
+              .insert(payload)
+              .select()
+              .single();
+
+            if (inserted.error) {
+              throw inserted.error;
+            }
+
+            const rows = [...block.querySelectorAll(".button-row")]
+              .map((row, index) => ({
+                content_id: inserted.data.id,
+
+                button_text: row.querySelector(".btn-text").value.trim(),
+
+                button_url: row.querySelector(".btn-url").value.trim(),
+
+                sort_order: index,
+              }))
+              .filter((row) => row.button_text && row.button_url);
+
+            if (rows.length) {
+              const result = await supabaseClient
+                .from("bot_content_buttons")
+                .insert(rows);
+
+              if (result.error) {
+                throw result.error;
+              }
+            }
+          }
+
+          status.textContent = "Сохранено ✓";
+
+          await loadContentSection(
+            sectionKey,
+            getSectionTitle(sectionKey),
+            menuItems.find((item) => item.section_key === sectionKey)
+              ?.menu_key || "",
+          );
+
+          const submenuEditor = document.getElementById(
+            "submenu-real-editor-" + sectionKey,
+          );
+
+          if (submenuEditor) {
+            await loadSubmenuContentSection(sectionKey);
+          }
+
+          setTimeout(() => {
+            status.textContent = "";
+          }, 3000);
+        } catch (error) {
+          console.error(error);
+
+          status.textContent = "Ошибка сохранения: " + error.message;
+        }
+      }
+
+      /* ========================================================
+         РАССЫЛКА
+      ======================================================== */
+
+      function addBroadcastButton(text = "", url = "") {
+        const list = document.getElementById("broadcastButtonList");
+
+        const row = document.createElement("div");
+
+        row.className = "button-row";
+
+        row.innerHTML = `
+          <input
+            class="btn-text"
+            placeholder="Название кнопки"
+            value="${esc(text)}"
+          >
+
+          <input
+            class="btn-url"
+            placeholder="https://..."
+            value="${esc(url)}"
+          >
+
+          <button
+            class="remove-button"
+          >
+            Удалить
+          </button>
+        `;
+
+        row.querySelector("button").onclick = () => row.remove();
+
+        list.appendChild(row);
+      }
+
+      function previewBroadcastImage(input) {
+        const box = document.getElementById("broadcastImagePreview");
+
+        box.innerHTML = "";
+
+        if (!input.files[0]) {
+          return;
+        }
+
+        const img = document.createElement("img");
+
+        img.className = "image-preview";
+
+        img.src = URL.createObjectURL(input.files[0]);
+
+        box.appendChild(img);
+      }
+
+      async function callBroadcastFunction(body) {
+        const {
+          data: { session },
+        } = await supabaseClient.auth.getSession();
+
+        if (!session) {
+          throw new Error("Сессия кабинета закончилась. Войдите заново.");
+        }
+
+        const response = await fetch(BROADCAST_FUNCTION, {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+
+            Authorization: "Bearer " + session.access_token,
+          },
+
+          body: JSON.stringify(body),
+        });
+
+        const text = await response.text();
+
+        let data;
+
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = {
+            ok: false,
+            error: text,
+          };
+        }
+
+        if (!response.ok || data.ok === false) {
+          throw new Error(data.error || "Ошибка функции рассылки.");
+        }
+
+        return data;
+      }
+
+      async function loadRecipientCount() {
+        const box = document.getElementById("recipientCount");
+
+        try {
+          const data = await callBroadcastFunction({
+            action: "count",
+          });
+
+          box.textContent = data.count ?? 0;
+
+          const warning = document.getElementById("recipientWarning");
+
+          if (Number(data.count || 0) === 0) {
+            warning.textContent =
+              "Пока нет клиентов, которые запускали @vipsim_bot. Отправка сейчас будет недоступна.";
+          } else {
+            warning.textContent =
+              "Рассылка будет отправлена всем зарегистрированным Telegram-клиентам бота.";
+          }
+        } catch (error) {
+          console.error(error);
+
+          box.textContent = "Ошибка";
+
+          document.getElementById("recipientWarning").textContent =
+            error.message;
+        }
+      }
+
+      /* ========================================================
+         ПОДПИСЧИКИ БОТА
+      ======================================================== */
+
+      async function loadDashboardSubscriberCount() {
+        const box = document.getElementById(
+          "dashboardSubscriberCount",
+        );
+
+        const status = document.getElementById(
+          "dashboardSubscriberStatus",
+        );
+
+        if (!box) {
+          return;
+        }
+
+        box.textContent = "…";
+        status.textContent = "";
+
+        try {
+          const data = await callBroadcastFunction({
+            action: "count",
+          });
+
+          box.textContent = data.count ?? 0;
+
+          status.textContent = "Количество обновлено ✓";
+
+          setTimeout(() => {
+            status.textContent = "";
+          }, 3000);
+        } catch (error) {
+          console.error(error);
+
+          box.textContent = "Ошибка";
+
+          status.textContent = error.message;
+        }
+      }
+
+      async function saveBroadcast() {
+        const status = document.getElementById("broadcastEditorStatus");
+
+        status.textContent = "Сохраняем рассылку...";
+
+        try {
+          const title = document.getElementById("broadcastTitle").value.trim();
+
+          const text = document.getElementById("broadcastText").value;
+
+          const file = document.getElementById("broadcastImageFile").files[0];
+
+          let imageUrl =
+            document.getElementById("broadcastImageUrl").value || "";
+
+          if (!title && !text && !file) {
+            throw new Error(
+              "Заполните заголовок, текст или добавьте изображение.",
+            );
+          }
+
+          if (file) {
+            imageUrl = await uploadImage(file, "broadcast");
+          }
+
+          const payload = {
+            title: title || null,
+
+            text: text || null,
+
+            image_url: imageUrl || null,
+
+            status: "draft",
+          };
+
+          let broadcastId = editingBroadcastId;
+
+          let result;
+
+          if (broadcastId) {
+            result = await supabaseClient
+              .from("bot_broadcasts")
+              .update(payload)
+              .eq("id", broadcastId)
+              .select()
+              .single();
+          } else {
+            result = await supabaseClient
+              .from("bot_broadcasts")
+              .insert(payload)
+              .select()
+              .single();
+          }
+
+          if (result.error) {
+            throw result.error;
+          }
+
+          broadcastId = result.data.id;
+
+          const del = await supabaseClient
+            .from("bot_broadcast_buttons")
+            .delete()
+            .eq("broadcast_id", broadcastId);
+
+          if (del.error) {
+            throw del.error;
+          }
+
+          const rows = [
+            ...document.querySelectorAll("#broadcastButtonList .button-row"),
+          ]
+            .map((row, index) => ({
+              broadcast_id: broadcastId,
+
+              button_text: row.querySelector(".btn-text").value.trim(),
+
+              button_url: row.querySelector(".btn-url").value.trim(),
+
+              sort_order: index,
+            }))
+            .filter((row) => row.button_text && row.button_url);
+
+          if (rows.length) {
+            const result = await supabaseClient
+              .from("bot_broadcast_buttons")
+              .insert(rows);
+
+            if (result.error) {
+              throw result.error;
+            }
+          }
+
+          editingBroadcastId = broadcastId;
+
+          status.textContent = "Рассылка сохранена ✓";
+
+          await loadBroadcasts();
+
+          setTimeout(() => {
+            status.textContent = "";
+          }, 3000);
+        } catch (error) {
+          console.error(error);
+
+          status.textContent = "Ошибка сохранения: " + error.message;
+        }
+      }
+
+      function previewBroadcast() {
+        const title = document.getElementById("broadcastTitle").value.trim();
+
+        const text = document.getElementById("broadcastText").value;
+
+        const image = document.getElementById("broadcastImageUrl").value;
+
+        const file = document.getElementById("broadcastImageFile").files[0];
+
+        const preview = document.getElementById("broadcastPreview");
+
+        let imageHtml = "";
+
+        if (file) {
+          imageHtml = `
+            <img
+              src="${URL.createObjectURL(file)}"
+            >
+          `;
+        } else if (image) {
+          imageHtml = `
+            <img
+              src="${esc(image)}"
+            >
+          `;
+        }
+
+        const buttons = [
+          ...document.querySelectorAll("#broadcastButtonList .button-row"),
+        ]
+          .map((row) => ({
+            text: row.querySelector(".btn-text").value.trim(),
+
+            url: row.querySelector(".btn-url").value.trim(),
+          }))
+          .filter((item) => item.text && item.url);
+
+        const buttonsHtml = buttons.length
+          ? `
+              <div
+                class="broadcast-preview-buttons"
+              >
+
+                ${buttons
+                  .map(
+                    (button) =>
+                      `
+                        <div
+                          class="preview-button"
+                        >
+                          ${esc(button.text)}
+                        </div>
+                      `,
+                  )
+                  .join("")}
+
+              </div>
+            `
+          : "";
+
+        preview.innerHTML = `
+          <strong>
+            Предпросмотр
+          </strong>
+
+          ${
+            title
+              ? `<div
+                  style="margin-top:10px;font-weight:700"
+                >
+                  ${esc(title)}
+                </div>`
+              : ""
+          }
+
+          ${imageHtml}
+
+          <div
+            style="white-space:pre-wrap;margin-top:10px"
+          >
+            ${esc(text)}
+          </div>
+
+          ${buttonsHtml}
+        `;
+
+        preview.style.display = "block";
+      }
+
+      async function loadBroadcasts() {
+        const list = document.getElementById("broadcastList");
+
+        if (!list) {
+          return;
+        }
+
+        list.innerHTML = '<div class="muted">Загружаем...</div>';
+
+        const { data, error } = await supabaseClient
+          .from("bot_broadcasts")
+          .select("*")
+          .order("created_at", {
+            ascending: false,
+          });
+
+        if (error) {
+          list.innerHTML = `
+            <div class="error">
+              Ошибка загрузки:
+              ${esc(error.message)}
+            </div>
+          `;
+
+          return;
+        }
+
+        if (!data?.length) {
+          list.innerHTML = `
+            <div class="muted">
+              Пока нет сохранённых рассылок.
+            </div>
+          `;
+
+          return;
+        }
+
+        list.innerHTML = data.map(renderBroadcastItem).join("");
+      }
+
+      function getStatusText(status) {
+        const map = {
+          draft: "Черновик",
+          sending: "Отправляется",
+          sent: "Отправлено",
+          partial: "Частично отправлено",
+          failed: "Ошибка",
+          no_recipients: "Нет получателей",
+        };
+
+        return map[status] || status || "—";
+      }
+
+      function renderBroadcastItem(item) {
+        const date = item.created_at
+          ? new Date(item.created_at).toLocaleString("ru-RU")
+          : "";
+
+        const sent = Number(item.sent_count || 0);
+
+        const failed = Number(item.failed_count || 0);
+
+        return `
+        <div class="broadcast-item">
+
+          <div class="broadcast-info">
+
+            <div class="broadcast-title">
+              ${esc(item.title || "Без заголовка")}
+            </div>
+
+            <div class="broadcast-meta">
+
+              ${date}
+
+              <br>
+
+              <span
+                class="broadcast-status ${esc(item.status)}"
+              >
+                ${esc(getStatusText(item.status))}
+              </span>
+
+              <br>
+
+              Отправлено:
+              ${sent}
+
+              · Ошибок:
+              ${failed}
+
+            </div>
+
+          </div>
+
+          <div class="broadcast-actions">
+
+            <button
+              class="small-button"
+              onclick="editBroadcast('${esc(item.id)}')"
+            >
+              Изменить
+            </button>
+
+            ${
+              item.status !== "sending"
+                ? `
+                  <button
+                    class="send-button"
+                    onclick="sendBroadcastFromCabinet('${esc(item.id)}')"
+                  >
+                    Отправить
+                  </button>
+                `
+                : ""
+            }
+
+            <button
+              class="danger-button"
+              onclick="deleteBroadcast('${esc(item.id)}')"
+            >
+              Удалить
+            </button>
+
+          </div>
+
+        </div>
+      `;
+      }
+
+      async function editBroadcast(id) {
+        const { data, error } = await supabaseClient
+          .from("bot_broadcasts")
+          .select("*")
+          .eq("id", id)
+          .single();
+
+        if (error) {
+          alert("Ошибка загрузки: " + error.message);
+
+          return;
+        }
+
+        const buttonsResult = await supabaseClient
+          .from("bot_broadcast_buttons")
+          .select("*")
+          .eq("broadcast_id", id)
+          .order("sort_order");
+
+        if (buttonsResult.error) {
+          alert("Ошибка загрузки кнопок: " + buttonsResult.error.message);
+
+          return;
+        }
+
+        editingBroadcastId = id;
+
+        document.getElementById("broadcastTitle").value = data.title || "";
+
+        document.getElementById("broadcastText").value = data.text || "";
+
+        document.getElementById("broadcastImageUrl").value =
+          data.image_url || "";
+
+        document.getElementById("broadcastImageFile").value = "";
+
+        document.getElementById("broadcastImagePreview").innerHTML =
+          data.image_url
+            ? `
+              <img
+                class="image-preview"
+                src="${esc(data.image_url)}"
+              >
+            `
+            : "";
+
+        const buttonList = document.getElementById("broadcastButtonList");
+
+        buttonList.innerHTML = "";
+
+        (buttonsResult.data || []).forEach((button) =>
+          addBroadcastButton(button.button_text, button.button_url),
+        );
+
+        document.getElementById("broadcastEditorStatus").textContent =
+          "Рассылка загружена для редактирования.";
+
+        showSection(
+          "broadcast",
+          document.querySelector('.menu-button[onclick*="broadcast"]'),
+        );
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      function clearBroadcastEditor() {
+        editingBroadcastId = null;
+
+        document.getElementById("broadcastTitle").value = "";
+
+        document.getElementById("broadcastText").value = "";
+
+        document.getElementById("broadcastImageFile").value = "";
+
+        document.getElementById("broadcastImageUrl").value = "";
+
+        document.getElementById("broadcastImagePreview").innerHTML = "";
+
+        document.getElementById("broadcastButtonList").innerHTML = "";
+
+        document.getElementById("broadcastPreview").style.display = "none";
+
+        document.getElementById("broadcastEditorStatus").textContent =
+          "Готово к созданию новой рассылки.";
+      }
+
+      async function deleteBroadcast(id) {
+        if (!confirm("Удалить эту рассылку?")) {
+          return;
+        }
+
+        const { error } = await supabaseClient
+          .from("bot_broadcasts")
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          alert("Ошибка удаления: " + error.message);
+
+          return;
+        }
+
+        if (editingBroadcastId === id) {
+          clearBroadcastEditor();
+        }
+
+        await loadBroadcasts();
+      }
+
+      async function sendBroadcastFromCabinet(id) {
+        let countData;
+
+        try {
+          countData = await callBroadcastFunction({
+            action: "count",
+          });
+        } catch (error) {
+          alert(
+            "Не удалось узнать количество получателей:\n\n" + error.message,
+          );
+
+          return;
+        }
+
+        const count = Number(countData.count || 0);
+
+        if (count === 0) {
+          alert("Получателей сейчас нет.\n\n" + "Рассылка не отправлена.");
+
+          return;
+        }
+
+        const { data, error } = await supabaseClient
+          .from("bot_broadcasts")
+          .select("*")
+          .eq("id", id)
+          .single();
+
+        if (error) {
+          alert("Ошибка загрузки рассылки:\n\n" + error.message);
+
+          return;
+        }
+
+        if (data.status === "sending") {
+          alert("Эта рассылка уже отправляется.");
+
+          return;
+        }
+
+        const ok = confirm(
+          "Отправить рассылку?\n\n" +
+            "Получателей: " +
+            count +
+            "\n\n" +
+            (data.title || "Без заголовка") +
+            "\n\n" +
+            "После подтверждения отправка начнётся.",
+        );
+
+        if (!ok) {
+          return;
+        }
+
+        try {
+          const result = await callBroadcastFunction({
+            action: "send",
+
+            broadcast_id: id,
+          });
+
+          alert(
+            "Рассылка завершена.\n\n" +
+              "Отправлено: " +
+              Number(result.sent_count || 0) +
+              "\nОшибок: " +
+              Number(result.failed_count || 0),
+          );
+
+          await loadBroadcasts();
+
+          await loadRecipientCount();
+        } catch (error) {
+          alert("Ошибка отправки:\n\n" + error.message);
+
+          await loadBroadcasts();
+        }
+      }
+
+      /* ========================================================
+         ЗАПУСК
+      ======================================================== */
+
+      checkSession();
     </script>
   </body>
 </html>
